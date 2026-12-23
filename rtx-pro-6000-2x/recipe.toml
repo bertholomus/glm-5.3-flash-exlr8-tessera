@@ -1,0 +1,67 @@
+# title: GLM-5.3-Flash bit349
+# hardware: 2x RTX PRO 6000, 192 GB
+# min_tesserax: 0.8.19
+# nodes: 2
+# tested: 2026-12-22 on two Max-Q cards with tesserax 0.8.19. 16 sessions ran for 49 minutes: 717 requests finished with no errors, and at least 3.1 GiB stayed free on each card.
+# weights: kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@1d9fa283 (MIT)
+# drafter: kindlingai/glm-5.3-flash-kfly@4feb4069 (CC BY-NC-ND 4.0)
+name = "glm-5.3-flash-rtx-pro-6000-2x-bit349"
+about = "GLM-5.3-Flash EXLR8 bit349 + KFly v0.2 on 2x RTX PRO 6000 TP=2 P2P (192 GB) with 3,145,728 pooled INT4 KV (16 slots, 1M context)"
+
+[weights]
+hf = "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@1d9fa2832184da76a0262f100caf67140db03bca"
+extra = { draft = "kindlingai/glm-5.3-flash-kfly@4feb4069f118b264b734add35fe7f661c4edcc94" }
+
+[lower]
+compute = "bf16"
+shape = [
+  ["batch:rows", 2048],
+  ["batch:tail_fold", 0],
+  ["picked_trellis_moe_prefill:bm,rows=256..65536", 128],
+  ["picked_trellis_moe_prefill:down_acc,rows=256..65536", 2],
+  ["picked_trellis_moe_prefill:min_rows_per_expert,rows=256..65536", 2],
+  ["picked_trellis_moe_prefill:fused_cast,rows=256..65536", 1],
+  ["picked_trellis_moe_prefill:down_swizzle,rows=256..65536", 4],
+  ["picked_trellis_moe_prefill:down_pipe_w,rows=256..65536", 1],
+  ["picked_trellis_moe_prefill:down_btab_l1,rows=256..65536", 1],
+  ["fast_group_index:score_batch,rows=256..65536", 512],
+  ["fast_group_index:tile_groups,rows=256..65536", 256],
+  ["fast_mla_attend:kv_l1,rows=256..65536", 1],
+  ["fast_mla_attend:fp8_q,rows=256..65536", 1],
+  ["fast_mla_attend:fp8_db_max_rows,rows=256..65536", 1048576],
+  ["spec:gumbel_coupled", 1],
+  ["spec:draft_temp_cap", 400],
+  ["spec:suffix_max", 128],
+  ["spec:suffix_min", 4],
+  ["spec:suffix_bypass", 6],
+  ["picked_trellis_decode:fc1_split_k", 4],
+  ["picked_trellis_decode:compact_chunk", 4],
+]
+
+[lower.pins]
+activations = "bf16"
+
+[serve]
+task = "generate"
+served_model_name = "glm-5.3-flash"
+spec_adaptive = true
+reuse_prefix = true
+guided = true
+default_reasoning_effort = "low"
+sampling_defaults = "model"
+manifest = "bit349"
+head_dtype = "fp8_g128"
+dtype = ":operand=bf16"
+moe = "tp"
+sums = "p2p"
+sum_wire = "bf16"
+slots = 16
+kv_cache_tokens = 3145728
+max_model_len = 1048576
+kv_dtype = "int4"
+
+[config."generation_config.json"]
+top_p = 0.95
+temperature = 0.6
+top_k = 20
+min_p = 0.1
