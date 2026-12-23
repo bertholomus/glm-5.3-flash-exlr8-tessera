@@ -18,6 +18,7 @@ Then copy the command for your hardware. The first start downloads the weights. 
 | Hardware | Recipe | KV tokens | Sessions | Needs tesserax |
 |---|---|---|---|---|
 | 1x DGX Spark, 128 GB | [GLM-5.3-Flash bit201](dgx-spark-1x/) | 1,179,648 fp8 | 8 | 0.8.19 or newer |
+| 2x RTX PRO 6000, 192 GB | [GLM-5.3-Flash bit349](rtx-pro-6000-2x/) | 3,145,728 int4 | 16 | 0.8.19 or newer |
 
 **1x DGX Spark, 128 GB: GLM-5.3-Flash bit201**
 
@@ -26,6 +27,12 @@ tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera
 ```
 
 Tested: 2026-12-22 with tesserax 0.8.19. 8 sessions ran for 50 minutes with a slightly larger KV pool (1,269,760): 288 requests finished with no errors, and at least 6.3 GiB of memory stayed free.
+
+**2x RTX PRO 6000, 192 GB: GLM-5.3-Flash bit349**
+
+Needs 2 tesserax processes, one per machine or GPU. See [rtx-pro-6000-2x/README.md](rtx-pro-6000-2x/README.md) for the commands. The recipe is `git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#b0112d5a9c522a880b97a01fe3c9dc932b73c720`.
+
+Tested: 2026-12-22 on two Max-Q cards with tesserax 0.8.19. 16 sessions ran for 49 minutes: 717 requests finished with no errors, and at least 3.1 GiB stayed free on each card.
 <!-- recipes:end -->
 
 More setups are being tested and will be added here when they pass.
