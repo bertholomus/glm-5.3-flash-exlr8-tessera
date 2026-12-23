@@ -22,7 +22,7 @@ tesserax --recipe ./dgx-spark-2x serve \
 
 `--verbs` names the network devices to use, each with its GID index. These are the values from our test. Yours may differ: `ibv_devices` lists the names and `show_gids` lists the indexes.
 
-To run it without a clone, replace `./dgx-spark-2x` with the `git+https://...` address in the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#readme). The first start downloads 280 GB on each Spark (142 GB of that is loaded in total) and compiles the GPU kernels on a fresh tesserax version (about 39 minutes in our cold-cache test, not counting the download; later starts reuse the cache). Add `--host 0.0.0.0` to the command on the first Spark to reach the server from other machines.
+To run it without a clone, replace `./dgx-spark-2x` with the `git+https://...` address in the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#readme). The first start downloads 280 GB on each Spark; 142 GB of that is loaded in total. After the download, a new tesserax version also compiles its GPU kernels, which took about 39 minutes in our test. Later starts reuse them. Add `--host 0.0.0.0` to the command on the first Spark to reach the server from other machines.
 
 The drafter (KFly v0.2) is licensed for non-commercial use only (CC BY-NC-ND 4.0). See the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#license).
 
@@ -40,7 +40,7 @@ Measured on tesserax 0.8.19, 2026-12-22, with a larger 4,661,760-token FP8 KV po
 
 ## Load test
 
-16 sessions ran at once for 40 minutes, plus 8 minutes to finish the last requests, on tesserax 0.8.20 with short, 8K, 32K and 128K prompts (up to 167K tokens) and pictures.
+16 sessions ran at once for 40 minutes on tesserax 0.8.20, plus 8 minutes to finish the last requests. They sent pictures and short, 8K, 32K and 128K prompts (up to 167K tokens).
 
 - 449 requests finished with no errors, with 14.0 million prompt tokens (more than half reused from the prefix cache).
 - The lowest free memory was 6.4 GiB on the first Spark and 10.3 GiB on the second, both during the picture tests after the load test, with no swap growth. Free memory held steady for most of the run, then fell by about 0.6 GiB on the first Spark and 0.7 GiB on the second in the last 8 minutes.

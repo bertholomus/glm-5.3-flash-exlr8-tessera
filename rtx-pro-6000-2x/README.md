@@ -38,10 +38,10 @@ Two Max-Q cards at a 325 W power limit, measured on tesserax 0.8.19, 2026-12-22,
 
 ## Load test
 
-16 sessions ran at once for 60 minutes, plus 4.5 minutes to finish the last requests, on two Max-Q cards (325 W power limit) with tesserax 0.8.20, short, 8K, 32K and 128K prompts (up to 166K tokens) and pictures.
+16 sessions ran at once for 60 minutes on two Max-Q cards (325 W power limit) with tesserax 0.8.20, plus 4.5 minutes to finish the last requests. They sent pictures and short, 8K, 32K and 128K prompts (up to 166K tokens).
 
 - 1,680 requests finished with no errors, with 59.8 million prompt tokens (63% reused from the prefix cache).
-- The lowest free memory was 2.7 GiB (2,759 MiB) on the first card and 5.8 GiB (5,891 MiB) on the second. Memory use almost levelled off in the last 20 minutes of full 16-session load (3.45 to 3.38 GiB free on the first card from minute 40 to 60), then grew by another 0.7 GiB in small steps while the last sessions finished one after another.
+- The lowest free memory was 2.7 GiB (2,759 MiB) on the first card and 5.8 GiB (5,891 MiB) on the second. From minute 40 to 60, free memory on the first card fell only from 3.45 to 3.38 GiB. It then fell by another 0.7 GiB in small steps while the last sessions finished.
 - The longest wait for an answer was about 64 minutes (9 requests waited over 30 minutes under 16-session saturation).
 - All 92 picture tests passed: 7 text-reading tests before the load test and 7 after (up to 4032x3024), plus 78 solid-color pictures during it (up to 1920x1080 and 1568x1568).
 - The model found the right item in a list 523 times out of 542.

@@ -37,4 +37,4 @@ tesserax 0.8.19, 2026-12-22.
 - The longest wait for an answer was about 6 minutes, with all 8 sessions busy.
 - All 6 picture tests passed, up to 4032x3024.
 
-That test ran on tesserax 0.8.19. We checked this exact recipe again on 0.8.20 (2026-12-23): 27 requests from 8 sessions in 5 minutes finished with no errors, all 13 picture tests passed, and at least 8.3 GiB of memory stayed free.
+That test ran on tesserax 0.8.19. We checked this exact recipe again on 0.8.20 (2026-12-23) with 27 requests from 8 sessions in 5 minutes. There were no errors, all 13 picture tests passed, and at least 8.3 GiB of memory stayed free.
