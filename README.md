@@ -6,10 +6,10 @@ Recipes by Bertholomus AI for running GLM-5.3-Flash (320B-A18B) with [Tessera](h
 
 ## Tested recipes
 
-Install tesserax 0.8.19 or newer. If `tesserax --version` shows an older one:
+Install tesserax 0.8.20 or newer. If `tesserax --version` shows an older one:
 
 ```bash
-npm install -g @kindlingai/tessera@0.8.19
+npm install -g @kindlingai/tessera@0.8.20
 ```
 
 Then copy the command for your hardware. The first start downloads the weights. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
