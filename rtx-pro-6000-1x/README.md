@@ -18,16 +18,19 @@ Keep it at 4 sessions. With 8 sessions, tesserax 0.8.20 ran out of GPU memory an
 
 The drafter (KFly v0.2) is licensed for non-commercial use only (CC BY-NC-ND 4.0). See the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#license).
 
-## Speed with an earlier, larger setup
+## Measured speed
 
-We have not measured the speed of this exact recipe yet. These numbers are from one Max-Q card at 300 W on tesserax 0.8.19 (2026-12-22), set up for 8 sessions with 1,048,576 tokens of INT4 KV. One-session numbers are the average of 18 runs.
+tesserax 0.8.20, 2026-12-23, on one Max-Q card (325 W power limit). One-session numbers are the average of 6 runs.
 
 | Test | Result |
 |---|---|
-| One session, code | 236.4 tok/s |
-| One session, prose | 128.0 tok/s |
-| One session, structured output | 354.3 tok/s |
-| Reading an 8K / 32K / 128K prompt | 4,873 / 4,999 / 4,920 tok/s |
+| One session, code | 283.7 tok/s |
+| One session, prose | 137.3 tok/s |
+| One session, structured output | 379.5 tok/s |
+| 2 / 4 sessions, total | 293.2 / 291.6 tok/s |
+| Reading an 8K / 32K / 128K prompt | 4,752 / 5,027 / 5,050 tok/s |
+
+This run passed count to 200 (3 of 3) and found the hidden fact in a 128K prompt.
 
 ## Load test
 
