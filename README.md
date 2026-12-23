@@ -17,16 +17,23 @@ Then copy the command for your hardware. The first start downloads the weights. 
 <!-- recipes:start -->
 | Hardware | Recipe | KV tokens | Sessions | Needs tesserax |
 |---|---|---|---|---|
-| 1x DGX Spark, 128 GB | [GLM-5.3-Flash bit201](dgx-spark-1x/) | 1,179,648 fp8 | 8 | 0.8.19 or newer |
+| 1x DGX Spark, 128 GB | [GLM-5.3-Flash bit201](dgx-spark-1x/) | 1,179,648 fp8 | 8 | 0.8.20 or newer |
+| 2x DGX Spark, 256 GB | [GLM-5.3-Flash bit349](dgx-spark-2x/) | 2,883,584 fp8 | 16 | 0.8.20 or newer |
 | 2x RTX PRO 6000, 192 GB | [GLM-5.3-Flash bit349](rtx-pro-6000-2x/) | 3,145,728 int4 | 16 | 0.8.19 or newer |
 
 **1x DGX Spark, 128 GB: GLM-5.3-Flash bit201**
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#a7ed7a514ef2b69c43bab51fe795617e481b1248 serve
+tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#aeca229d1e5b7a1de160d65e7fd1af52c3d0bb83 serve
 ```
 
-Tested: 2026-12-22 with tesserax 0.8.19. 8 sessions ran for 50 minutes with a slightly larger KV pool (1,269,760): 288 requests finished with no errors, and at least 6.3 GiB of memory stayed free.
+Tested: 2026-12-22 with tesserax 0.8.19. 8 sessions ran for 50 minutes with a slightly larger KV pool (1,269,760): 288 requests finished with no errors, and at least 6.3 GiB of memory stayed free. Checked again on 0.8.20 with this KV size: no errors in a 5 minute load test.
+
+**2x DGX Spark, 256 GB: GLM-5.3-Flash bit349**
+
+Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md) for the commands. The recipe is `git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#a76c7b665dcd6f02b616ca141d999a3837003201`.
+
+Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 48 minutes: 449 requests finished with no errors, and at least 6.4 GiB of memory stayed free on each Spark.
 
 **2x RTX PRO 6000, 192 GB: GLM-5.3-Flash bit349**
 
