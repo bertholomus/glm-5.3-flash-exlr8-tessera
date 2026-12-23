@@ -33,8 +33,8 @@ tesserax 0.8.19, 2026-12-22.
 8 sessions ran for 50 minutes. We used a slightly larger KV pool (1,269,760 tokens) than this recipe sets.
 
 - 288 requests finished with no errors, after reading 10.5 million prompt tokens.
-- The lowest free memory was 6.3 GiB, and it did not keep falling.
+- The lowest free memory was 6.3 GiB. Free memory fell slowly during the test, from about 9 GiB to 7 GiB, and had not levelled off when it ended. This recipe sets a smaller KV pool, which leaves more room.
 - The longest wait for an answer was about 6 minutes, with all 8 sessions busy.
 - All 6 picture tests passed, up to 4032x3024.
 
-That test ran on tesserax 0.8.19. We checked this exact recipe again on 0.8.20 (2026-12-23): 27 requests from 8 sessions in 5 minutes finished with no errors, all 13 picture tests passed, and at least 8.3 GiB of memory stayed free.
+That test ran on tesserax 0.8.19. We checked this exact recipe again on 0.8.20 (2026-12-23) with 27 requests from 8 sessions in 5 minutes. There were no errors, all 13 picture tests passed, and at least 8.3 GiB of memory stayed free.
