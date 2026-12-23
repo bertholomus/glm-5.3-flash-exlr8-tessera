@@ -15,6 +15,17 @@ npm install -g @kindlingai/tessera@0.8.19
 Then copy the command for your hardware. The first start downloads the weights. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
 
 <!-- recipes:start -->
+| Hardware | Recipe | KV tokens | Sessions | Needs tesserax |
+|---|---|---|---|---|
+| 1x DGX Spark, 128 GB | [GLM-5.3-Flash bit201](dgx-spark-1x/) | 1,179,648 fp8 | 8 | 0.8.19 or newer |
+
+**1x DGX Spark, 128 GB: GLM-5.3-Flash bit201**
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#a7ed7a514ef2b69c43bab51fe795617e481b1248 serve
+```
+
+Tested: 2026-12-22 with tesserax 0.8.19. 8 sessions ran for 50 minutes with a slightly larger KV pool (1,269,760): 288 requests finished with no errors, and at least 6.3 GiB of memory stayed free.
 <!-- recipes:end -->
 
 More setups are being tested and will be added here when they pass.
