@@ -17,6 +17,7 @@ Tested settings for running GLM-5.3-Flash with [Tessera](https://github.com/kind
 |---|---|---|---|---|---|---|
 | 1x DGX Spark, 128 GB | [GLM-5.3-Flash bit201](#1x-dgx-spark-128-gb-glm-53-flash-bit201) | **71.4** | **110.6** (8 sessions) | **1,870** (32K) | 1M | 1,179,648 fp8 |
 | 2x DGX Spark, 256 GB | [GLM-5.3-Flash bit349](#2x-dgx-spark-256-gb-glm-53-flash-bit349) | **84.7** | **134.7** (8 sessions) | **2,799** (32K) | 1M | 2,883,584 fp8 |
+| 2x DGX Spark, 256 GB | [GLM-5.3-Flash bit429](#2x-dgx-spark-256-gb-glm-53-flash-bit429) | **77.8** | **105.4** (6 sessions) | **2,644** (32K) | 786,432 | 786,432 fp8 |
 | 1x RTX PRO 6000, 96 GB | [GLM-5.3-Flash bit201](#1x-rtx-pro-6000-96-gb-glm-53-flash-bit201) | **283.7** | **291.6** (4 sessions) | **5,027** (32K) | 524,288 | 524,288 int4 |
 | 2x RTX PRO 6000, 192 GB | [GLM-5.3-Flash bit349](#2x-rtx-pro-6000-192-gb-glm-53-flash-bit349) | **330.0** | **797.9** (16 sessions) | **7,525** (32K) | 1M | 2,883,584 int4 |
 
@@ -55,6 +56,16 @@ Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md]
 Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 48 minutes: 449 requests finished with no errors, and at least 6.4 GiB of memory stayed free on each Spark.
 
 **[Recipe and full results](dgx-spark-2x/)**
+
+### 2x DGX Spark, 256 GB: GLM-5.3-Flash bit429
+
+[![GLM-5.3-Flash bit429 on 2x DGX Spark, 256 GB: 77.8 tok/s for one session, 105.4 tok/s in total for 6 sessions, 2,644 tok/s prefill, 786,432 tokens of context](docs/cards/dgx-spark-2x-bit429.svg)](dgx-spark-2x-bit429/)
+
+Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x-bit429/README.md](dgx-spark-2x-bit429/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#eab4d287804ace7903a3334a7a19b4cda10b2f20`.
+
+Tested: 2026-12-23 with tesserax 0.8.20. 6 sessions ran for 71.7 minutes: 505 requests finished with no errors, and at least 7.3 GiB of memory stayed free on each Spark. 36 of 37 picture tests passed.
+
+**[Recipe and full results](dgx-spark-2x-bit429/)**
 
 ### 1x RTX PRO 6000, 96 GB: GLM-5.3-Flash bit201
 
@@ -108,7 +119,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 [QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache. QuantMark marks EXLR8 bit201 as "watch": its results on public and hidden text differ more than usual. QuantMark marks EXLR8 bit349 as "watch": its results on public and hidden text differ more than usual. QuantMark marks EXLR8 bit429 as "alarm": its results on public and hidden text differ more than usual.
 
-**Which one to pick.** bit201 is the size that fits one Spark or one RTX PRO 6000. With two of either, use bit349: it stays much closer to the original, most of all in code and agent work.
+**Which one to pick.** bit201 is the size that fits one Spark or one RTX PRO 6000. With two of either, use bit349: it stays much closer to the original, most of all in code and agent work. bit429 is the closest to the original. On two Sparks it is a little slower and leaves room for fewer sessions.
 
 **What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit201 means 2.01 bits per expert weight on average, and bit349 means 3.49.
 <!-- weights:end -->
