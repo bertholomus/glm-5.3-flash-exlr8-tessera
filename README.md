@@ -12,8 +12,9 @@ Recipes by Bertholomus AI for running GLM-5.3-Flash (320B-A18B) with [Tessera](h
 | 1x DGX Spark, 128 GB | [GLM-5.3-Flash bit201](#1x-dgx-spark-128-gb-glm-53-flash-bit201) | **71.4** | **110.6** (8 sessions) | **1,870** (32K) | 1M | 1,179,648 fp8 |
 | 2x DGX Spark, 256 GB | [GLM-5.3-Flash bit349](#2x-dgx-spark-256-gb-glm-53-flash-bit349) | **84.7** | **134.7** (8 sessions) | **2,799** (32K) | 1M | 2,883,584 fp8 |
 | 2x RTX PRO 6000, 192 GB | [GLM-5.3-Flash bit349](#2x-rtx-pro-6000-192-gb-glm-53-flash-bit349) | **330.0** | **797.9** (16 sessions) | **7,525** (32K) | 1M | 2,883,584 int4 |
+| 1x RTX PRO 6000, 96 GB | [GLM-5.3-Flash bit201](#1x-rtx-pro-6000-96-gb-glm-53-flash-bit201) | – | – | – | 524,288 | 524,288 int4 |
 
-Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
+Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card. A dash means not measured yet.
 <!-- speeds:end -->
 
 ## Run a recipe
@@ -58,6 +59,18 @@ Needs 2 tesserax processes, one per machine or GPU. See [rtx-pro-6000-2x/README.
 Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on two Max-Q cards with tesserax 0.8.20. 16 sessions ran for 64.5 minutes: 1,680 requests finished with no errors, and at least 2.7 GiB stayed free on each card.
 
 **[Recipe and full results](rtx-pro-6000-2x/)**
+
+### 1x RTX PRO 6000, 96 GB: GLM-5.3-Flash bit201
+
+Speed is not measured on this setup yet.
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#970bf54a66636427b4a87fa6412d05c9cfba6b62 serve
+```
+
+Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on one Max-Q card with tesserax 0.8.20. 4 sessions ran for 90.2 minutes: 1,614 requests finished with no errors, and at least 2.59 GiB (2,653 MiB) of GPU memory stayed free.
+
+**[Recipe and full results](rtx-pro-6000-1x/)**
 <!-- recipes:end -->
 
 More setups are being tested and will be added here when they pass.
