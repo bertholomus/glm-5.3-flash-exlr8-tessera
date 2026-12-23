@@ -1,8 +1,14 @@
 # GLM-5.3-Flash recipes for Tessera
 
-Recipes by Bertholomus AI for running GLM-5.3-Flash (320B-A18B) with [Tessera](https://github.com/kindlingai/tessera). Each recipe pins its weights to one commit and states its KV size, so it runs the same way every time.
+<!-- banner:start -->
+![GLM-5.3-Flash recipes for Tessera](docs/banner.svg)
+<!-- banner:end -->
+
+Tested settings for running GLM-5.3-Flash with [Tessera](https://github.com/kindlingai/tessera). Each recipe pins its weights to one commit and states its KV size, so it runs the same way every time.
 
 **The drafter these recipes use is for non-commercial use only.** See [License](#license).
+
+**[Speed](#measured-speed) · [Run it](#run-a-recipe) · [Connect your app](#connect-your-app) · [The weights](#the-weights) · [License](#license)**
 
 ## Measured speed
 
@@ -25,7 +31,7 @@ Install tesserax 0.8.20 or newer. If `tesserax --version` shows an older one:
 npm install -g @kindlingai/tessera@0.8.20
 ```
 
-Then copy the command for your hardware below. The first start downloads the weights. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
+Then copy the command for your hardware. The first start downloads the weights.
 
 <!-- recipes:start -->
 ### 1x DGX Spark, 128 GB: GLM-5.3-Flash bit201
@@ -36,7 +42,7 @@ Then copy the command for your hardware below. The first start downloads the wei
 tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#aeca229d1e5b7a1de160d65e7fd1af52c3d0bb83 serve
 ```
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-22 with tesserax 0.8.19. 8 sessions ran for 50 minutes with a slightly larger KV pool (1,269,760): 288 requests finished with no errors, and at least 6.3 GiB of memory stayed free. Checked again on 0.8.20 with this KV size: no errors in a 5 minute load test.
+Tested: 2026-12-22 with tesserax 0.8.19. 8 sessions ran for 50 minutes with a slightly larger KV pool (1,269,760): 288 requests finished with no errors, and at least 6.3 GiB of memory stayed free. Checked again on 0.8.20 with this KV size: no errors in a 5 minute load test.
 
 **[Recipe and full results](dgx-spark-1x/)**
 
@@ -46,7 +52,7 @@ Needs tesserax 0.8.20 or newer. Tested: 2026-12-22 with tesserax 0.8.19. 8 sessi
 
 Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#a76c7b665dcd6f02b616ca141d999a3837003201`.
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 48 minutes: 449 requests finished with no errors, and at least 6.4 GiB of memory stayed free on each Spark.
+Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 48 minutes: 449 requests finished with no errors, and at least 6.4 GiB of memory stayed free on each Spark.
 
 **[Recipe and full results](dgx-spark-2x/)**
 
@@ -56,7 +62,7 @@ Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sess
 
 Needs 2 tesserax processes, one per machine or GPU. See [rtx-pro-6000-2x/README.md](rtx-pro-6000-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#1d191af0481a33fa68598e9d4f1d2f6bf183b82f`.
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on two Max-Q cards with tesserax 0.8.20. 16 sessions ran for 64.5 minutes: 1,680 requests finished with no errors, and at least 2.7 GiB stayed free on each card.
+Tested: 2026-12-23 on two Max-Q cards with tesserax 0.8.20. 16 sessions ran for 64.5 minutes: 1,680 requests finished with no errors, and at least 2.7 GiB stayed free on each card.
 
 **[Recipe and full results](rtx-pro-6000-2x/)**
 
@@ -68,17 +74,47 @@ Speed is not measured on this setup yet.
 tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#970bf54a66636427b4a87fa6412d05c9cfba6b62 serve
 ```
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on one Max-Q card with tesserax 0.8.20. 4 sessions ran for 90.2 minutes: 1,614 requests finished with no errors, and at least 2.59 GiB (2,653 MiB) of GPU memory stayed free.
+Tested: 2026-12-23 on one Max-Q card with tesserax 0.8.20. 4 sessions ran for 90.2 minutes: 1,614 requests finished with no errors, and at least 2.59 GiB (2,653 MiB) of GPU memory stayed free.
 
 **[Recipe and full results](rtx-pro-6000-1x/)**
 <!-- recipes:end -->
 
 More setups are being tested and will be added here when they pass.
 
+## Connect your app
+
+Any app that speaks the OpenAI API works. Start the recipe with `--host 0.0.0.0 --port 8000`, then use `http://<your-machine>:8000/v1` as the address and `glm-5.3-flash` as the model name.
+
+```bash
+curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "glm-5.3-flash", "messages": [{"role": "user", "content": "Write a haiku about winter."}]}'
+```
+
+<!-- quality:start -->
+
+<!-- quality:end -->
+
+<!-- weights:start -->
+## The weights
+
+[![QuantMark fidelity against bits per weight](docs/weights.svg)](https://kindlingai.github.io/quantmark/models/glm53/)
+
+| Weights | Used on | Bits per weight | Loaded size | Overall | Code | Agent work | Long text | Reasoning | Prose |
+|---|---|---|---|---|---|---|---|---|---|
+| **EXLR8 bit201** | 1x DGX Spark, 1x RTX PRO 6000 | 2.11 | 79 GiB | **88.6%** | 85.2% | 76.2% | 88.4% | 96.1% | 89.0% |
+| **EXLR8 bit349** | 2x DGX Spark, 2x RTX PRO 6000 | 3.56 | 133 GiB | **96.3%** | 93.4% | 91.1% | 97.2% | 98.7% | 97.0% |
+
+[QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache. QuantMark marks EXLR8 bit201 as "watch": its results on public and hidden text differ more than usual. QuantMark marks EXLR8 bit349 as "watch": its results on public and hidden text differ more than usual.
+
+**Which one to pick.** bit201 is the size that fits one Spark or one RTX PRO 6000. With two of either, use bit349: it stays much closer to the original, most of all in code and agent work.
+
+**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit201 means 2.01 bits per expert weight on average, and bit349 means 3.49.
+<!-- weights:end -->
+
 ## Links
 
 - Every recipe and its numbers: [bertholomus.com/recipes](https://bertholomus.com/recipes/)
-- The engine: [kindlingai/tessera](https://github.com/kindlingai/tessera)
 - Help: [Kindling AI Discord](https://discord.gg/8EAvYPV2rE)
 - Weights: [kindlingai/glm-5.3-flash-exlr8-k2-k3-k4](https://huggingface.co/kindlingai/glm-5.3-flash-exlr8-k2-k3-k4)
 - Drafter: [kindlingai/glm-5.3-flash-kfly](https://huggingface.co/kindlingai/glm-5.3-flash-kfly)

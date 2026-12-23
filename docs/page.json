@@ -1,0 +1,20 @@
+{
+ "name": "GLM-5.3-Flash",
+ "sub": "320B mixture of experts, 18B active. Reads text and pictures.",
+ "weights": [
+  {
+   "title": "EXLR8 bit201",
+   "on": "1x DGX Spark, 1x RTX PRO 6000",
+   "quantmark": "glm53-exlr8-bit201"
+  },
+  {
+   "title": "EXLR8 bit349",
+   "on": "2x DGX Spark, 2x RTX PRO 6000",
+   "quantmark": "glm53-exlr8-bit349"
+  }
+ ],
+ "weights_text": [
+  "**Which one to pick.** bit201 is the size that fits one Spark or one RTX PRO 6000. With two of either, use bit349: it stays much closer to the original, most of all in code and agent work.",
+  "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit201 means 2.01 bits per expert weight on average, and bit349 means 3.49."
+ ]
+}
