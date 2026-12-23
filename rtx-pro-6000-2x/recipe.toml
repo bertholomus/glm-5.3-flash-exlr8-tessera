@@ -1,12 +1,12 @@
 # title: GLM-5.3-Flash bit349
 # hardware: 2x RTX PRO 6000, 192 GB
-# min_tesserax: 0.8.19
+# min_tesserax: 0.8.20
 # nodes: 2
-# tested: 2026-12-22 on two Max-Q cards with tesserax 0.8.19. 16 sessions ran for 49 minutes: 717 requests finished with no errors, and at least 3.1 GiB stayed free on each card.
+# tested: 2026-12-23 on two Max-Q cards with tesserax 0.8.20. 16 sessions ran for 64.5 minutes: 1,680 requests finished with no errors, and at least 2.7 GiB stayed free on each card.
 # weights: kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@1d9fa283 (MIT)
 # drafter: kindlingai/glm-5.3-flash-kfly@4feb4069 (CC BY-NC-ND 4.0)
 name = "glm-5.3-flash-rtx-pro-6000-2x-bit349"
-about = "GLM-5.3-Flash EXLR8 bit349 + KFly v0.2 on 2x RTX PRO 6000 TP=2 P2P (192 GB) with 3,145,728 pooled INT4 KV (16 slots, 1M context)"
+about = "GLM-5.3-Flash EXLR8 bit349 + KFly v0.2 on 2x RTX PRO 6000 TP=2 P2P (192 GB) with 2,883,584 pooled INT4 KV (16 slots, 1M context)"
 
 [weights]
 hf = "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@1d9fa2832184da76a0262f100caf67140db03bca"
@@ -56,7 +56,7 @@ moe = "tp"
 sums = "p2p"
 sum_wire = "bf16"
 slots = 16
-kv_cache_tokens = 3145728
+kv_cache_tokens = 2883584
 max_model_len = 1048576
 kv_dtype = "int4"
 
