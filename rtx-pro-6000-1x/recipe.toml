@@ -1,0 +1,63 @@
+# title: GLM-5.3-Flash bit201
+# hardware: 1x RTX PRO 6000, 96 GB
+# min_tesserax: 0.8.20
+# tested: 2026-12-23 on one Max-Q card with tesserax 0.8.20. 4 sessions ran for 90.2 minutes: 1,614 requests finished with no errors, and at least 2.59 GiB (2,653 MiB) of GPU memory stayed free.
+# weights: kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@1d9fa283 (MIT)
+# drafter: kindlingai/glm-5.3-flash-kfly@4feb4069 (CC BY-NC-ND 4.0)
+name = "glm-5.3-flash-rtx-pro-6000-1x-bit201"
+about = "GLM-5.3-Flash EXLR8 bit201 + KFly v0.2 on 1x RTX PRO 6000 (96 GB) with 524,288 pooled INT4 KV (4 slots, 512K context)"
+
+[weights]
+hf = "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@1d9fa2832184da76a0262f100caf67140db03bca"
+extra = { draft = "kindlingai/glm-5.3-flash-kfly@4feb4069f118b264b734add35fe7f661c4edcc94" }
+
+[lower]
+compute = "bf16"
+shape = [
+  ["batch:rows", 2048],
+  ["batch:tail_fold", 0],
+  ["picked_trellis_moe_prefill:bm,rows=256..65536", 128],
+  ["picked_trellis_moe_prefill:down_acc,rows=128..65536", 2],
+  ["picked_trellis_moe_prefill:min_rows_per_expert,rows=128..65536", 2],
+  ["picked_trellis_moe_prefill:fused_cast,rows=128..65536", 1],
+  ["picked_trellis_moe_prefill:down_swizzle,rows=128..65536", 4],
+  ["picked_trellis_moe_prefill:down_pipe_w,rows=128..65536", 1],
+  ["picked_trellis_moe_prefill:down_btab_l1,rows=128..65536", 1],
+  ["fast_group_index:score_batch,rows=256..65536", 512],
+  ["fast_group_index:tile_groups,rows=128..65536", 256],
+  ["fast_mla_attend:kv_l1,rows=128..65536", 1],
+  ["fast_mla_attend:fp8_q,rows=256..65536", 1],
+  ["fast_mla_attend:fp8_db_max_rows,rows=256..65536", 1048576],
+  ["spec:dflash_overlap", 0],
+  ["spec:gumbel_coupled", 1],
+  ["spec:draft_temp_cap", 500],
+  ["spec:suffix_max", 128],
+  ["spec:suffix_min", 4],
+  ["spec:suffix_bypass", 6],
+  ["picked_trellis_decode:fc1_sk_target", 752],
+]
+
+[lower.pins]
+activations = "bf16"
+
+[serve]
+task = "generate"
+served_model_name = "glm-5.3-flash"
+spec_adaptive = true
+reuse_prefix = true
+guided = true
+default_reasoning_effort = "low"
+sampling_defaults = "model"
+manifest = "bit201"
+head_dtype = "fp8_g128"
+dtype = ":operand=bf16"
+slots = 4
+kv_cache_tokens = 524288
+max_model_len = 524288
+kv_dtype = "int4"
+
+[config."generation_config.json"]
+top_p = 0.95
+temperature = 0.8
+top_k = 40
+min_p = 0.05
