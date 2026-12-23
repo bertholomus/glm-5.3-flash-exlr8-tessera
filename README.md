@@ -104,8 +104,9 @@ curl http://localhost:8000/v1/chat/completions \
 |---|---|---|---|---|---|---|---|---|---|
 | **EXLR8 bit201** | 1x DGX Spark, 1x RTX PRO 6000 | 2.11 | 79 GiB | **88.6%** | 85.2% | 76.2% | 88.4% | 96.1% | 89.0% |
 | **EXLR8 bit349** | 2x DGX Spark, 2x RTX PRO 6000 | 3.56 | 133 GiB | **96.3%** | 93.4% | 91.1% | 97.2% | 98.7% | 97.0% |
+| **EXLR8 bit429** | 2x DGX Spark | 4.37 | 163 GiB | **97.9%** | 96.5% | 94.7% | 98.5% | 99.2% | 98.5% |
 
-[QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache. QuantMark marks EXLR8 bit201 as "watch": its results on public and hidden text differ more than usual. QuantMark marks EXLR8 bit349 as "watch": its results on public and hidden text differ more than usual.
+[QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache. QuantMark marks EXLR8 bit201 as "watch": its results on public and hidden text differ more than usual. QuantMark marks EXLR8 bit349 as "watch": its results on public and hidden text differ more than usual. QuantMark marks EXLR8 bit429 as "alarm": its results on public and hidden text differ more than usual.
 
 **Which one to pick.** bit201 is the size that fits one Spark or one RTX PRO 6000. With two of either, use bit349: it stays much closer to the original, most of all in code and agent work.
 

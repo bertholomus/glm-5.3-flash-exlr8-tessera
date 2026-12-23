@@ -11,10 +11,15 @@
    "title": "EXLR8 bit349",
    "on": "2x DGX Spark, 2x RTX PRO 6000",
    "quantmark": "glm53-exlr8-bit349"
+  },
+  {
+   "title": "EXLR8 bit429",
+   "on": "2x DGX Spark",
+   "quantmark": "glm53-exlr8-bit429"
   }
  ],
  "weights_text": [
-  "**Which one to pick.** bit201 is the size that fits one Spark or one RTX PRO 6000. With two of either, use bit349: it stays much closer to the original, most of all in code and agent work.",
+  "**Which one to pick.** bit201 is the size that fits one Spark or one RTX PRO 6000. With two of either, use bit349: it stays much closer to the original, most of all in code and agent work. bit429 is the closest to the original. On two Sparks it is a little slower and leaves room for fewer sessions.",
   "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit201 means 2.01 bits per expert weight on average, and bit349 means 3.49."
  ]
 }
