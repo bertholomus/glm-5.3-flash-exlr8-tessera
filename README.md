@@ -15,7 +15,7 @@ Tested settings for running GLM-5.3-Flash with [Tessera](https://github.com/kind
 <!-- speeds:start -->
 | Hardware | Recipe | 1 session | Many sessions | Prefill | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| 1x DGX Spark, 128 GB | [GLM-5.3-Flash bit201](#1x-dgx-spark-128-gb-glm-53-flash-bit201) | **71.4** | **110.6** (8 sessions) | **1,870** (32K) | 1M | 1,179,648 fp8 |
+| 1x DGX Spark, 128 GB | [GLM-5.3-Flash bit201](#1x-dgx-spark-128-gb-glm-53-flash-bit201) | **71.4** | **110.6** (8 sessions) | **1,870** (32K) | 1M | 1,048,576 fp8 |
 | 2x DGX Spark, 256 GB | [GLM-5.3-Flash bit349](#2x-dgx-spark-256-gb-glm-53-flash-bit349) | **84.7** | **134.7** (8 sessions) | **2,799** (32K) | 1M | 2,883,584 fp8 |
 | 2x DGX Spark, 256 GB | [GLM-5.3-Flash bit429](#2x-dgx-spark-256-gb-glm-53-flash-bit429) | **77.8** | **105.4** (6 sessions) | **2,644** (32K) | 786,432 | 786,432 fp8 |
 | 1x RTX PRO 6000, 96 GB | [GLM-5.3-Flash bit201](#1x-rtx-pro-6000-96-gb-glm-53-flash-bit201) | **283.7** | **291.6** (4 sessions) | **5,027** (32K) | 524,288 | 524,288 int4 |
@@ -40,10 +40,10 @@ Then copy the command for your hardware. The first start downloads the weights.
 [![GLM-5.3-Flash bit201 on 1x DGX Spark, 128 GB: 71.4 tok/s for one session, 110.6 tok/s in total for 8 sessions, 1,870 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#a1304c89dcd8aa49e28c8b1b260f27b908fe9d9d serve
+tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#dacf09a3a14e67833e89fad2ad17b057a2d53511 serve
 ```
 
-Tested: 2026-12-23 with tesserax 0.8.20. 8 sessions ran for 2 hours: 728 requests finished with no errors. Free memory fell slowly the whole time, to 5.6 GiB at the lowest, so a smaller KV pool is being tested.
+Tested: 2026-12-23 with tesserax 0.8.20. 8 sessions ran for 2 hours: 711 requests finished with no errors, and at least 6.7 GiB of memory stayed free.
 
 **[Recipe and full results](dgx-spark-1x/)**
 
