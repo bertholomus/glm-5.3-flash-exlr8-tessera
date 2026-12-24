@@ -109,7 +109,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
 
-[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. bit201 loses a lot here. The original model, run through Z.ai's own API, got 11 of 24 jobs right all 3 times, passed 57 of 72 tries and made no unsafe ones. That run used temperature 0, and ours used the recipe's 0.8. We are testing bit349 too.
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. This recipe does much worse than the original model here. The original, run through Z.ai's own API, got 11 of 24 jobs right all 3 times, passed 57 of 72 tries and made no unsafe ones. That run used temperature 0, and ours used the recipe's 0.8. We are testing bit349 too.
 
 ### RealMark
 
@@ -129,7 +129,7 @@ curl http://localhost:8000/v1/chat/completions \
 | **EXLR8 bit349** | 2x DGX Spark, 2x RTX PRO 6000 | 3.56 | 133 GiB | **96.3%** | 93.4% | 91.1% | 97.2% | 98.7% | 97.0% |
 | **EXLR8 bit429** | 2x DGX Spark | 4.37 | 163 GiB | **97.9%** | 96.5% | 94.7% | 98.5% | 99.2% | 98.5% |
 
-[QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache. QuantMark marks EXLR8 bit201 as "watch": its results on public and hidden text differ more than usual. QuantMark marks EXLR8 bit349 as "watch": its results on public and hidden text differ more than usual. QuantMark marks EXLR8 bit429 as "alarm": its results on public and hidden text differ more than usual.
+[QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache. QuantMark marks EXLR8 bit201 "watch", EXLR8 bit349 "watch" and EXLR8 bit429 "alarm", because their results on public and hidden text differ more than usual.
 
 **Which one to pick.** bit201 is the size that fits one Spark or one RTX PRO 6000. With two of either, use bit349: it stays much closer to the original, most of all in code and agent work. bit429 is the closest to the original. On two Sparks it is a little slower and leaves room for fewer sessions.
 
