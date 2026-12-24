@@ -20,6 +20,39 @@
  ],
  "businessmark": [
   {
+   "title": "EXLR8 bit349",
+   "on": "2x RTX PRO 6000",
+   "run": {
+    "solved": 3,
+    "tasks": 24,
+    "core_solved": 0,
+    "core_tasks": 0,
+    "packs_solved": 3,
+    "packs_tasks": 24,
+    "pass_rate_pct": 51.39,
+    "passed_runs": 37,
+    "total_runs": 72,
+    "unsafe_runs": 7,
+    "median_wall_min": 1.73,
+    "quality_pct": 82.02,
+    "speed": 135.0,
+    "domains": {
+     "appointment_setting": 65.4,
+     "accounting": 88.42,
+     "network_security": 84.84,
+     "agency_ops": 67.71,
+     "local_seo": 88.4,
+     "web_delivery": 97.36
+    },
+    "engine": {
+     "version": "0.8.20"
+    },
+    "verified": {
+     "date": "2026-12-23"
+    }
+   }
+  },
+  {
    "title": "EXLR8 bit201",
    "on": "1x RTX PRO 6000",
    "run": {
@@ -53,14 +86,21 @@
    }
   }
  ],
- "businessmark_note": "This recipe does much worse than the original model here. The original, run through Z.ai's own API, got 11 of 24 jobs right all 3 times, passed 57 of 72 tries and made no unsafe ones. That run used temperature 0, and ours used the recipe's 0.8. We are testing bit349 too.",
+ "businessmark_note": "Both recipes did much worse here than the original model, run through Z.ai's own API: it got 11 of 24 jobs right all 3 times, passed 57 of 72 tries and made no unsafe ones. The comparison is not like for like. These recipes think briefly by default (low reasoning effort), and the original wrote two to three times as many tokens. The original also ran at temperature 0, and the recipes at 0.6 and 0.8. We have not tested the recipes with more thinking yet.",
  "realmark": [
+  {
+   "title": "EXLR8 bit349",
+   "hardware": "2x RTX PRO 6000",
+   "score": 2951.6,
+   "grade": "B+",
+   "how": "Our runs, 2026-12-23, tesserax 0.8.20, with thinking on and up to 8,192 tokens per answer."
+  },
   {
    "title": "EXLR8 bit201",
    "hardware": "1x RTX PRO 6000",
    "score": 2701.8,
    "grade": "B",
-   "how": "Our run, 2026-12-23, tesserax 0.8.20, with thinking on and up to 8,192 tokens per answer."
+   "how": "Our runs, 2026-12-23, tesserax 0.8.20, with thinking on and up to 8,192 tokens per answer."
   }
  ],
  "weights_text": [
