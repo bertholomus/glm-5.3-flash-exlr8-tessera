@@ -8,7 +8,7 @@ Tested settings for running GLM-5.3-Flash with [Tessera](https://github.com/kind
 
 **The drafter these recipes use is for non-commercial use only.** See [License](#license).
 
-**[Speed](#measured-speed) · [Run it](#run-a-recipe) · [Connect your app](#connect-your-app) · [The weights](#the-weights) · [License](#license)**
+**[Speed](#measured-speed) · [Run it](#run-a-recipe) · [Connect your app](#connect-your-app) · [Answer quality](#answer-quality) · [The weights](#the-weights) · [License](#license)**
 
 ## Measured speed
 
