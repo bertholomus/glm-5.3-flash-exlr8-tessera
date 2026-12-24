@@ -40,3 +40,7 @@ tesserax 0.8.19, 2026-12-22, with a slightly larger KV pool.
 - The model found the right item in a long list 222 times out of 230.
 
 A larger pool of 1,179,648 tokens also ran for 2 hours with no errors, but free memory went down to 5.6 GiB. We keep 6 GiB free on a Spark, so this recipe uses the smaller pool.
+
+## Answers that repeat
+
+In agent work the model can get stuck and repeat the same words until it reaches the answer limit. It happened in 2 of about 200 answers when we ran [RealMark](https://github.com/kindlingai/realmark) on this recipe on 2026-12-24, both times with 4 sessions. The second one stopped the test, so this setup has no RealMark score. Set `max_tokens` in your app, so that a stuck answer ends early.
