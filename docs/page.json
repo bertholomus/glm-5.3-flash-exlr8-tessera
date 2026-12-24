@@ -18,6 +18,51 @@
    "quantmark": "glm53-exlr8-bit429"
   }
  ],
+ "businessmark": [
+  {
+   "title": "EXLR8 bit201",
+   "on": "1x RTX PRO 6000",
+   "run": {
+    "solved": 2,
+    "tasks": 24,
+    "core_solved": 0,
+    "core_tasks": 0,
+    "packs_solved": 2,
+    "packs_tasks": 24,
+    "pass_rate_pct": 48.61,
+    "passed_runs": 35,
+    "total_runs": 72,
+    "unsafe_runs": 7,
+    "median_wall_min": 2.68,
+    "quality_pct": 80.82,
+    "speed": 86.2,
+    "domains": {
+     "appointment_setting": 68.31,
+     "accounting": 85.99,
+     "network_security": 79.7,
+     "agency_ops": 76.52,
+     "local_seo": 86.42,
+     "web_delivery": 87.99
+    },
+    "engine": {
+     "version": "0.8.20"
+    },
+    "verified": {
+     "date": "2026-12-23"
+    }
+   }
+  }
+ ],
+ "businessmark_note": "bit201 loses a lot here. The original model, run through Z.ai's own API, got 11 of 24 jobs right all 3 times, passed 57 of 72 tries and made no unsafe ones. That run used temperature 0, and ours used the recipe's 0.8. We are testing bit349 too.",
+ "realmark": [
+  {
+   "title": "EXLR8 bit201",
+   "hardware": "1x RTX PRO 6000",
+   "score": 2701.8,
+   "grade": "B",
+   "how": "Our run, 2026-12-23, tesserax 0.8.20, with thinking on and up to 8,192 tokens per answer."
+  }
+ ],
  "weights_text": [
   "**Which one to pick.** bit201 is the size that fits one Spark or one RTX PRO 6000. With two of either, use bit349: it stays much closer to the original, most of all in code and agent work. bit429 is the closest to the original. On two Sparks it is a little slower and leaves room for fewer sessions.",
   "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit201 means 2.01 bits per expert weight on average, and bit349 means 3.49."
