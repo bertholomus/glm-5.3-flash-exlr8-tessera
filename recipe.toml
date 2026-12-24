@@ -1,7 +1,7 @@
 # title: GLM-5.3-Flash bit201
 # hardware: 1x DGX Spark, 128 GB
 # min_tesserax: 0.8.20
-# tested: 2026-12-22 with tesserax 0.8.19. 8 sessions ran for 50 minutes with a slightly larger KV pool (1,269,760): 288 requests finished with no errors, and at least 6.3 GiB of memory stayed free. Checked again on 0.8.20 with this KV size: no errors in a 5 minute load test.
+# tested: 2026-12-23 with tesserax 0.8.20. 8 sessions ran for 2 hours: 728 requests finished with no errors. Free memory fell slowly the whole time, to 5.6 GiB at the lowest, so a smaller KV pool is being tested.
 # weights: kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@1d9fa283 (MIT)
 # drafter: kindlingai/glm-5.3-flash-kfly@4feb4069 (CC BY-NC-ND 4.0)
 name = "glm-5.3-flash-dgx-spark-1x-bit201"
