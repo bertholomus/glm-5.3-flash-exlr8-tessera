@@ -13,15 +13,15 @@ Tested settings for running GLM-5.3-Flash with [Tessera](https://github.com/kind
 ## Measured speed
 
 <!-- speeds:start -->
-| Hardware | Recipe | 1 session | Many sessions | Prefill | Context | KV tokens |
+| Hardware | Recipe | 1<br>session | Many sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| 1x DGX Spark, 128 GB | [GLM-5.3-Flash bit201](#1x-dgx-spark-128-gb-glm-53-flash-bit201) | **71.4** | **110.6** (8 sessions) | **1,870** (32K) | 1M | 1,048,576 fp8 |
-| 2x DGX Spark, 256 GB | [GLM-5.3-Flash bit349](#2x-dgx-spark-256-gb-glm-53-flash-bit349) | **84.7** | **134.7** (8 sessions) | **2,799** (32K) | 1M | 2,883,584 fp8 |
-| 2x DGX Spark, 256 GB | [GLM-5.3-Flash bit429](#2x-dgx-spark-256-gb-glm-53-flash-bit429) | **77.8** | **105.4** (6 sessions) | **2,644** (32K) | 786,432 | 786,432 fp8 |
-| 1x RTX PRO 6000, 96 GB | [GLM-5.3-Flash bit201](#1x-rtx-pro-6000-96-gb-glm-53-flash-bit201) | **283.7** | **291.6** (4 sessions) | **5,027** (32K) | 524,288 | 524,288 int4 |
-| 2x RTX PRO 6000, 192 GB | [GLM-5.3-Flash bit349](#2x-rtx-pro-6000-192-gb-glm-53-flash-bit349) | **330.0** | **797.9** (16 sessions) | **7,525** (32K) | 1M | 2,883,584 int4 |
+| 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [bit201](#1x-dgx-spark-128-gb-glm-53-flash-bit201) | **71.4** | **110.6**&nbsp;(8&nbsp;sessions) | **1,870** | 1M | 1,048,576&nbsp;fp8 |
+| 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [bit349](#2x-dgx-spark-256-gb-glm-53-flash-bit349) | **84.7** | **134.7**&nbsp;(8&nbsp;sessions) | **2,799** | 1M | 2,883,584&nbsp;fp8 |
+| 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [bit429](#2x-dgx-spark-256-gb-glm-53-flash-bit429) | **77.8** | **105.4**&nbsp;(6&nbsp;sessions) | **2,644** | 786,432 | 786,432&nbsp;fp8 |
+| 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [bit201](#1x-rtx-pro-6000-96-gb-glm-53-flash-bit201) | **283.7** | **291.6**&nbsp;(4&nbsp;sessions) | **5,027** | 524,288 | 524,288&nbsp;int4 |
+| 2x&nbsp;RTX&nbsp;PRO&nbsp;6000, 192&nbsp;GB | [bit349](#2x-rtx-pro-6000-192-gb-glm-53-flash-bit349) | **330.0** | **797.9**&nbsp;(16&nbsp;sessions) | **7,525** | 1M | 2,883,584&nbsp;int4 |
 
-Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
+Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
 
 ## Run a recipe
@@ -121,11 +121,17 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![QuantMark fidelity against bits per weight](docs/weights.svg)](https://kindlingai.github.io/quantmark/models/glm53/)
 
-| Weights | Used on | Bits per weight | Loaded size | Overall | Code | Agent work | Long text | Reasoning | Prose |
-|---|---|---|---|---|---|---|---|---|---|
-| **EXLR8 bit201** | 1x DGX Spark, 1x RTX PRO 6000 | 2.11 | 79 GiB | **88.6%** | 85.2% | 76.2% | 88.4% | 96.1% | 89.0% |
-| **EXLR8 bit349** | 2x DGX Spark, 2x RTX PRO 6000 | 3.56 | 133 GiB | **96.3%** | 93.4% | 91.1% | 97.2% | 98.7% | 97.0% |
-| **EXLR8 bit429** | 2x DGX Spark | 4.37 | 163 GiB | **97.9%** | 96.5% | 94.7% | 98.5% | 99.2% | 98.5% |
+| Weights | EXLR8 bit201 | EXLR8 bit349 | EXLR8 bit429 |
+| --- | --- | --- | --- |
+| Used on | 1x DGX Spark, 1x RTX PRO 6000 | 2x DGX Spark, 2x RTX PRO 6000 | 2x DGX Spark |
+| Bits per weight | 2.11 | 3.56 | 4.37 |
+| Loaded size | 79 GiB | 133 GiB | 163 GiB |
+| **Fidelity** | **88.6%** | **96.3%** | **97.9%** |
+| in code | 85.2% | 93.4% | 96.5% |
+| in agent work | 76.2% | 91.1% | 94.7% |
+| in long text | 88.4% | 97.2% | 98.5% |
+| in reasoning | 96.1% | 98.7% | 99.2% |
+| in prose | 89.0% | 97.0% | 98.5% |
 
 [QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache. QuantMark marks EXLR8 bit201 "watch", EXLR8 bit349 "watch" and EXLR8 bit429 "alarm", because their results on public and hidden text differ more than usual.
 
