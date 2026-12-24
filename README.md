@@ -109,7 +109,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
 
-[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. This recipe does much worse than the original model here. The original, run through Z.ai's own API, got 11 of 24 jobs right all 3 times, passed 57 of 72 tries and made no unsafe ones. That run used temperature 0, and ours used the recipe's 0.8. We are testing bit349 too.
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. Both recipes did much worse here than the original model, run through Z.ai's own API: it got 11 of 24 jobs right all 3 times, passed 57 of 72 tries and made no unsafe ones. The comparison is not like for like. These recipes think briefly by default (low reasoning effort), and the original wrote two to three times as many tokens. The original also ran at temperature 0, and the recipes at 0.6 and 0.8. We have not tested the recipes with more thinking yet.
 
 ### RealMark
 
