@@ -90,8 +90,6 @@ Tested: 2026-12-23 on two Max-Q cards with tesserax 0.8.20. 16 sessions ran for 
 **[Recipe and full results](rtx-pro-6000-2x/)**
 <!-- recipes:end -->
 
-More setups are being tested and will be added here when they pass.
-
 ## Connect your app
 
 Any app that speaks the OpenAI API works. Start the recipe with `--host 0.0.0.0 --port 8000`, then use `http://<your-machine>:8000/v1` as the address and `glm-5.3-flash` as the model name.
