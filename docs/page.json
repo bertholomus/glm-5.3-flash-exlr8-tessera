@@ -53,7 +53,7 @@
    }
   }
  ],
- "businessmark_note": "bit201 loses a lot here. The original model, run through Z.ai's own API, got 11 of 24 jobs right all 3 times, passed 57 of 72 tries and made no unsafe ones. That run used temperature 0, and ours used the recipe's 0.8. We are testing bit349 too.",
+ "businessmark_note": "This recipe does much worse than the original model here. The original, run through Z.ai's own API, got 11 of 24 jobs right all 3 times, passed 57 of 72 tries and made no unsafe ones. That run used temperature 0, and ours used the recipe's 0.8. We are testing bit349 too.",
  "realmark": [
   {
    "title": "EXLR8 bit201",
