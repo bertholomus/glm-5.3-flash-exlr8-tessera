@@ -1,6 +1,6 @@
 # GLM-5.3-Flash on one DGX Spark
 
-Runs GLM-5.3-Flash bit201 with 1,179,648 tokens of FP8 KV shared by up to 8 sessions, up to 1M tokens of context per session, and the KFly v0.2 drafter. It reads pictures too.
+Runs GLM-5.3-Flash bit201 with 1,048,576 tokens of FP8 KV shared by up to 8 sessions, up to 1M tokens of context per session, and the KFly v0.2 drafter. It reads pictures too.
 
 ## Run it
 
@@ -18,7 +18,7 @@ The drafter (KFly v0.2) is licensed for non-commercial use only (CC BY-NC-ND 4.0
 
 ## Measured speed
 
-tesserax 0.8.19, 2026-12-22.
+tesserax 0.8.19, 2026-12-22, with a slightly larger KV pool.
 
 | Test | Result |
 |---|---|
@@ -32,10 +32,11 @@ tesserax 0.8.19, 2026-12-22.
 
 8 sessions ran at once for 2 hours with this exact recipe on tesserax 0.8.20 (2026-12-23), with prompts up to 167K tokens and pictures.
 
-- 728 requests finished with no errors, after reading 29.2 million prompt tokens.
-- Free memory fell slowly for the whole 2 hours. It was about 8.5 GiB after 15 minutes and 6.3 GiB at the end. Large pictures sent after that took it down to 5.6 GiB for a moment. Swap did not grow.
-- The longest wait for an answer was about 5 minutes, with all 8 sessions busy.
+- 711 requests finished with no errors, after reading 28.8 million prompt tokens.
+- At least 7.0 GiB of memory stayed free during the test. Large pictures sent right after it took that down to 6.7 GiB for a moment. Swap did not grow.
+- Free memory fell slowly: about 9 GiB after 15 minutes, 7.6 GiB after 2 hours. The last hour took about 0.5 GiB. We have not tested longer runs, so watch free memory if the server stays up for days.
+- The longest wait for an answer was about 6.5 minutes, with all 8 sessions busy.
 - All 50 picture tests passed, up to 4032x3024.
-- The model found the right item in a long list 226 times out of 238.
+- The model found the right item in a long list 222 times out of 230.
 
-That leaves less free memory than we want for a server that runs for days, so we are testing a smaller KV pool (1,048,576 tokens). To use it now, add `--kv-cache-tokens 1048576` to the command.
+A larger pool of 1,179,648 tokens also ran for 2 hours with no errors, but free memory went down to 5.6 GiB. We keep 6 GiB free on a Spark, so this recipe uses the smaller pool.
