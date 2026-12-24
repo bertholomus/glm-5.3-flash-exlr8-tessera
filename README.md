@@ -103,7 +103,19 @@ curl http://localhost:8000/v1/chat/completions \
 ```
 
 <!-- quality:start -->
+## Answer quality
 
+### BusinessMark
+
+[![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
+
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. bit201 loses a lot here. The original model, run through Z.ai's own API, got 11 of 24 jobs right all 3 times, passed 57 of 72 tries and made no unsafe ones. That run used temperature 0, and ours used the recipe's 0.8. We are testing bit349 too.
+
+### RealMark
+
+![RealMark results](docs/realmark.svg)
+
+[RealMark](https://github.com/kindlingai/realmark) times the short back-and-forth steps an agent makes on a long history, with 1, 2 and 4 sessions.
 <!-- quality:end -->
 
 <!-- weights:start -->
