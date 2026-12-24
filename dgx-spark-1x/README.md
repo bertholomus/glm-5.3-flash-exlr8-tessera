@@ -30,11 +30,12 @@ tesserax 0.8.19, 2026-12-22.
 
 ## Load test
 
-8 sessions ran for 50 minutes. We used a slightly larger KV pool (1,269,760 tokens) than this recipe sets.
+8 sessions ran at once for 2 hours with this exact recipe on tesserax 0.8.20 (2026-12-23), with prompts up to 167K tokens and pictures.
 
-- 288 requests finished with no errors, after reading 10.5 million prompt tokens.
-- The lowest free memory was 6.3 GiB. Free memory fell slowly during the test, from about 9 GiB to 7 GiB, and had not levelled off when it ended. This recipe sets a smaller KV pool, which leaves more room.
-- The longest wait for an answer was about 6 minutes, with all 8 sessions busy.
-- All 6 picture tests passed, up to 4032x3024.
+- 728 requests finished with no errors, after reading 29.2 million prompt tokens.
+- Free memory fell slowly for the whole 2 hours. It was about 8.5 GiB after 15 minutes and 6.3 GiB at the end. Large pictures sent after that took it down to 5.6 GiB for a moment. Swap did not grow.
+- The longest wait for an answer was about 5 minutes, with all 8 sessions busy.
+- All 50 picture tests passed, up to 4032x3024.
+- The model found the right item in a long list 226 times out of 238.
 
-That test ran on tesserax 0.8.19. We checked this exact recipe again on 0.8.20 (2026-12-23) with 27 requests from 8 sessions in 5 minutes. There were no errors, all 13 picture tests passed, and at least 8.3 GiB of memory stayed free.
+That leaves less free memory than we want for a server that runs for days, so we are testing a smaller KV pool (1,048,576 tokens). To use it now, add `--kv-cache-tokens 1048576` to the command.
