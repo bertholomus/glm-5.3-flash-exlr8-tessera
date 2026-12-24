@@ -40,10 +40,10 @@ Then copy the command for your hardware. The first start downloads the weights.
 [![GLM-5.3-Flash bit201 on 1x DGX Spark, 128 GB: 71.4 tok/s for one session, 110.6 tok/s in total for 8 sessions, 1,870 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#1614815bd62121e244daa51db9ce41b225a2bb07 serve
+tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#a1304c89dcd8aa49e28c8b1b260f27b908fe9d9d serve
 ```
 
-Tested: 2026-12-22 with tesserax 0.8.19. 8 sessions ran for 50 minutes with a slightly larger KV pool (1,269,760): 288 requests finished with no errors, and at least 6.3 GiB of memory stayed free. Checked again on 0.8.20 with this KV size: no errors in a 5 minute load test.
+Tested: 2026-12-23 with tesserax 0.8.20. 8 sessions ran for 2 hours: 728 requests finished with no errors. Free memory fell slowly the whole time, to 5.6 GiB at the lowest, so a smaller KV pool is being tested.
 
 **[Recipe and full results](dgx-spark-1x/)**
 
