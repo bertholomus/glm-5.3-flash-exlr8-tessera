@@ -15,9 +15,10 @@ Tested settings for running GLM-5.3-Flash with [Tessera](https://github.com/kind
 <!-- speeds:start -->
 | Hardware | Recipe | 1<br>session | Many sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [bit201](#1x-dgx-spark-128-gb-glm-53-flash-bit201) | **71.4** | **110.6**&nbsp;(8&nbsp;sessions) | **1,870** | 1M | 1,048,576&nbsp;fp8 |
+| 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [bit201](#1x-dgx-spark-128-gb-glm-53-flash-bit201) | **63.7** | **107.2**&nbsp;(8&nbsp;sessions) | **1,861** | 1M | 2,097,152&nbsp;fp8 |
 | 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [bit349](#2x-dgx-spark-256-gb-glm-53-flash-bit349) | **84.7** | **134.7**&nbsp;(8&nbsp;sessions) | **2,799** | 1M | 2,883,584&nbsp;fp8 |
 | 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [bit429](#2x-dgx-spark-256-gb-glm-53-flash-bit429) | **77.8** | **105.4**&nbsp;(6&nbsp;sessions) | **2,644** | 786,432 | 786,432&nbsp;fp8 |
+| Mac&nbsp;Studio, 256&nbsp;GB | [k5](#mac-studio-256-gb-glm-53-flash-k5) | **91.4** | **140.8**&nbsp;(8&nbsp;sessions) | **1,485** | 1M | 4,194,304&nbsp;fp8 |
 | 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [bit201](#1x-rtx-pro-6000-96-gb-glm-53-flash-bit201) | **283.7** | **291.6**&nbsp;(4&nbsp;sessions) | **5,027** | 524,288 | 524,288&nbsp;int4 |
 | 2x&nbsp;RTX&nbsp;PRO&nbsp;6000, 192&nbsp;GB | [bit349](#2x-rtx-pro-6000-192-gb-glm-53-flash-bit349) | **330.0** | **797.9**&nbsp;(16&nbsp;sessions) | **7,525** | 1M | 2,883,584&nbsp;int4 |
 
@@ -37,13 +38,13 @@ Then copy the command for your hardware. The first start downloads the weights.
 <!-- recipes:start -->
 ### 1x DGX Spark, 128 GB: GLM-5.3-Flash bit201
 
-[![GLM-5.3-Flash bit201 on 1x DGX Spark, 128 GB: 71.4 tok/s for one session, 110.6 tok/s in total for 8 sessions, 1,870 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
+[![GLM-5.3-Flash bit201 on 1x DGX Spark, 128 GB: 63.7 tok/s for one session, 107.2 tok/s in total for 8 sessions, 1,861 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#dacf09a3a14e67833e89fad2ad17b057a2d53511 serve
+tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#da57c48068b3ac04aa723426d5c810d78d022443 serve
 ```
 
-Tested: 2026-12-23 with tesserax 0.8.20. 8 sessions ran for 2 hours: 711 requests finished with no errors, and at least 6.7 GiB of memory stayed free.
+Needs tesserax 0.8.26 or newer. Tested: 2026-12-27 with tesserax main 2bd7888fd. 5-minute soak passed (48/48, 0 errors, 0 loops), RealMark 1,345.0 B, 48/48 harness tasks, at least 5.3 GiB free and zero swap growth.
 
 **[Recipe and full results](dgx-spark-1x/)**
 
@@ -53,7 +54,7 @@ Tested: 2026-12-23 with tesserax 0.8.20. 8 sessions ran for 2 hours: 711 request
 
 Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#a76c7b665dcd6f02b616ca141d999a3837003201`.
 
-Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 48 minutes: 449 requests finished with no errors, and at least 6.4 GiB of memory stayed free on each Spark.
+Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 48 minutes: 449 requests finished with no errors, and at least 6.4 GiB of memory stayed free on each Spark.
 
 **[Recipe and full results](dgx-spark-2x/)**
 
@@ -63,9 +64,22 @@ Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 48 minutes: 449 req
 
 Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x-bit429/README.md](dgx-spark-2x-bit429/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#eab4d287804ace7903a3334a7a19b4cda10b2f20`.
 
-Tested: 2026-12-23 with tesserax 0.8.20. 6 sessions ran for 71.7 minutes: 505 requests finished with no errors, and at least 7.3 GiB of memory stayed free on each Spark. 36 of 37 picture tests passed.
+Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 6 sessions ran for 71.7 minutes: 505 requests finished with no errors, and at least 7.3 GiB of memory stayed free on each Spark. 36 of 37 picture tests passed.
 
 **[Recipe and full results](dgx-spark-2x-bit429/)**
+
+### Mac Studio, 256 GB: GLM-5.3-Flash k5
+
+[![GLM-5.3-Flash k5 on Mac Studio, 256 GB: 91.4 tok/s for one session, 140.8 tok/s in total for 8 sessions, 1,485 tok/s prefill, 1M tokens of context](docs/cards/mac-studio-256gb.svg)](mac-studio-256gb/)
+
+```bash
+ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
+tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#90899f097fc2e03237d7aac9070c663c48b0cf55 serve
+```
+
+Needs tesserax 0.8.26 or newer. Tested: 2026-12-27 on an M5 Ultra with tesserax main 2bd7888fd. 5.5-minute soak passed (108 requests, 0 errors, 0 loops), RealMark 1,657.9 B+, BusinessMark Light 83.1%, 14% memory free at boot.
+
+**[Recipe and full results](mac-studio-256gb/)**
 
 ### 1x RTX PRO 6000, 96 GB: GLM-5.3-Flash bit201
 
@@ -75,7 +89,7 @@ Tested: 2026-12-23 with tesserax 0.8.20. 6 sessions ran for 71.7 minutes: 505 re
 tesserax --recipe git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#99afa2b5ebdb749d60b8319b0e5052e1c86ec201 serve
 ```
 
-Tested: 2026-12-23 on one Max-Q card with tesserax 0.8.20. 4 sessions ran for 90.2 minutes: 1,614 requests finished with no errors, and at least 2.59 GiB (2,653 MiB) of GPU memory stayed free.
+Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on one Max-Q card with tesserax 0.8.20. 4 sessions ran for 90.2 minutes: 1,614 requests finished with no errors, and at least 2.59 GiB (2,653 MiB) of GPU memory stayed free.
 
 **[Recipe and full results](rtx-pro-6000-1x/)**
 
@@ -85,7 +99,7 @@ Tested: 2026-12-23 on one Max-Q card with tesserax 0.8.20. 4 sessions ran for 90
 
 Needs 2 tesserax processes, one per machine or GPU. See [rtx-pro-6000-2x/README.md](rtx-pro-6000-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#1d191af0481a33fa68598e9d4f1d2f6bf183b82f`.
 
-Tested: 2026-12-23 on two Max-Q cards with tesserax 0.8.20. 16 sessions ran for 64.5 minutes: 1,680 requests finished with no errors, and at least 2.7 GiB stayed free on each card.
+Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on two Max-Q cards with tesserax 0.8.20. 16 sessions ran for 64.5 minutes: 1,680 requests finished with no errors, and at least 2.7 GiB stayed free on each card.
 
 **[Recipe and full results](rtx-pro-6000-2x/)**
 <!-- recipes:end -->
@@ -124,8 +138,8 @@ curl http://localhost:8000/v1/chat/completions \
 | Weights | EXLR8 bit201 | EXLR8 bit349 | EXLR8 bit429 |
 | --- | --- | --- | --- |
 | Used on | 1x DGX Spark, 1x RTX PRO 6000 | 2x DGX Spark, 2x RTX PRO 6000 | 2x DGX Spark |
-| Bits per weight | 2.11 | 3.56 | 4.37 |
-| Loaded size | 79 GiB | 133 GiB | 163 GiB |
+| Bits per weight | 2.09 | 3.54 | 4.36 |
+| Loaded size | 78 GiB | 132 GiB | 163 GiB |
 | **Fidelity** | **88.6%** | **96.3%** | **97.9%** |
 | in code | 85.2% | 93.4% | 96.5% |
 | in agent work | 76.2% | 91.1% | 94.7% |
@@ -133,11 +147,11 @@ curl http://localhost:8000/v1/chat/completions \
 | in reasoning | 96.1% | 98.7% | 99.2% |
 | in prose | 89.0% | 97.0% | 98.5% |
 
-[QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache. QuantMark marks EXLR8 bit201 "watch", EXLR8 bit349 "watch" and EXLR8 bit429 "alarm", because their results on public and hidden text differ more than usual.
+[QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache.
 
-**Which one to pick.** bit201 is the size that fits one Spark or one RTX PRO 6000. With two of either, use bit349: it stays much closer to the original, most of all in code and agent work. bit429 is the closest to the original. On two Sparks it is a little slower and leaves room for fewer sessions.
+**Which one to pick.** bit201 fits one Spark or one RTX PRO 6000. With two of either, use bit349: it stays much closer to the original in code and agent work. bit429 is closer still on two Sparks, and k5 uses BF16 dense layers on a 256 GB Mac Studio.
 
-**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit201 means 2.01 bits per expert weight on average, and bit349 means 3.49.
+**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit201 means 2.01 bits per expert weight on average, bit349 means 3.49, and k5 stores experts at 5 bits with BF16 dense layers.
 <!-- weights:end -->
 
 ## Links
