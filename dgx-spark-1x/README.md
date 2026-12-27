@@ -1,46 +1,53 @@
 # GLM-5.3-Flash on one DGX Spark
 
-Runs GLM-5.3-Flash bit201 with 1,048,576 tokens of FP8 KV shared by up to 8 sessions, up to 1M tokens of context per session, and the KFly v0.2 drafter. It reads pictures too.
+Runs GLM-5.3-Flash EXLR8 v0.4 bit201 with 2,097,152 tokens of FP8 KV shared by up to 8 sessions, up to 1M tokens of context per session, and the KFly v0.2.2 drafter. It reads pictures too.
 
 ## Run it
 
-You need one DGX Spark (128 GB), about 360 GB of free disk, and tesserax 0.8.20 or newer.
+You need one DGX Spark (128 GB), about 120 GB of free disk for the manifest shards and drafter, and tesserax built from commit `2bd7888fd8c79e3ddd9d468337ece1d11e3d5373` (or tesserax 0.8.26 once released).
 
-The main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#readme) has the one-line command. From a clone of this repo:
+Build the exact tested binary from public [kindlingai/tessera](https://github.com/kindlingai/tessera/commit/2bd7888fd8c79e3ddd9d468337ece1d11e3d5373):
 
 ```bash
-tesserax --recipe ./dgx-spark-1x serve
+git clone https://github.com/kindlingai/tessera.git
+cd tessera
+git checkout 2bd7888fd8c79e3ddd9d468337ece1d11e3d5373
+cargo build --release -p tesserax --features cuda
 ```
 
-The first start downloads 355 GB. Only 84 GB of that is loaded, because tesserax downloads whole weight files. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
+Then start this recipe from a clone of this repo (or use the pinned `git+` command on the [main README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#readme)):
 
-The drafter (KFly v0.2) is licensed for non-commercial use only (CC BY-NC-ND 4.0). See the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#license).
+```bash
+./target/release/tesserax --recipe ./dgx-spark-1x serve --host 127.0.0.1 --port 8000
+```
+
+Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
+
+Pinned weights:
+- Target model: `kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@b8475710725350d987eb7818d9490fab96114490` (MIT, manifest `bit201`, includes `dense/vision-bf16.safetensors`).
+- Drafter: `kindlingai/glm-5.3-flash-kfly@69b8caef4d9a03ed19dc07eecbfe9e8d50fcaad7` (KFly v0.2.2, non-commercial use only under CC BY-NC-ND 4.0). See the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#license).
 
 ## Measured speed
 
-tesserax 0.8.19, 2026-12-22, with a slightly larger KV pool.
+tesserax `2bd7888fd`, 2026-12-27, low reasoning effort, `act_dtype = "int8"`, `head_dtype = "int4_g32"`, 2,097,152 FP8 KV tokens, 8 slots.
 
 | Test | Result |
 |---|---|
-| One session, code | 71.4 tok/s |
-| One session, prose | 35.1 tok/s |
-| One session, structured output | 101.4 tok/s |
-| 8 sessions, total | 110.6 tok/s |
-| Reading an 8K / 32K / 128K prompt | 1,811 / 1,870 / 1,797 tok/s |
+| One session, code | 63.7 tok/s |
+| One session, prose | 30.2 tok/s |
+| One session, structured output | 95.1 tok/s |
+| 2 / 4 / 8 sessions, total | 78.7 / 84.3 / 107.2 tok/s |
+| Reading an 8K / 32K / 128K prompt | 1,782 / 1,861 / 1,825 tok/s |
 
-## Load test
+The run passed count to 200 (3 of 3), found the hidden fact in a 128K prompt (130,816 tokens), and returned 0 suspect characters.
 
-8 sessions ran at once for 2 hours with this exact recipe on tesserax 0.8.20 (2026-12-23), with prompts up to 167K tokens and pictures.
+## Verification and memory
 
-- 711 requests finished with no errors, after reading 28.8 million prompt tokens.
-- At least 7.0 GiB of memory stayed free during the test. Large pictures sent right after it took that down to 6.7 GiB for a moment. Swap did not grow.
-- Free memory fell slowly: about 9 GiB after 15 minutes, 7.6 GiB after 2 hours. The last hour took about 0.5 GiB. We have not tested longer runs, so watch free memory if the server stays up for days.
-- The longest wait for an answer was about 6.5 minutes, with all 8 sessions busy.
-- All 50 picture tests passed, up to 4032x3024.
-- The model found the right item in a long list 222 times out of 230.
+Tested on 2026-12-27 with tesserax `2bd7888fd` across benchmarks, RealMark, a 5-minute mixed soak, and the 48-task coding-agent test matrix.
 
-A larger pool of 1,179,648 tokens also ran for 2 hours with no errors, but free memory went down to 5.6 GiB. We keep 6 GiB free on a Spark, so this recipe uses the smaller pool.
-
-## Answers that repeat
-
-In agent work the model can get stuck and repeat the same words until it reaches the answer limit. It happened in 2 of about 200 answers when we ran [RealMark](https://github.com/kindlingai/realmark) on this recipe on 2026-12-24, both times with 4 sessions. The second one stopped the test, so this setup has no RealMark score. Set `max_tokens` in your app, so that a stuck answer ends early.
+- `tesserax size --boot` measured 100.4 GiB total need (13.5 GiB for the 2,097,152-token FP8 KV pool) and 104.4 GiB peak host memory used.
+- Across all tests (1,540 memory samples), at least 5.3 GiB (5,462.9 MiB) of memory stayed available with zero swap growth.
+- 5-minute soak: 48 of 48 requests finished (17,075 output tokens) with 0 errors, 0 repetition loops, and 0 garbled replies.
+- [RealMark](https://github.com/kindlingai/realmark) (`C=1, 2, 4`): scored 1,345.0 (grade B) with 0 errors. Setting `min_p = 0.1` resolved the repeating-answer issue seen in earlier `min_p = 0` runs.
+- Coding-agent test matrix: 48 of 48 tasks passed (100%) with 0 hard errors.
+- Prompt fidelity (SparkModelBench corpus): short mean NLL 1.5266 (reference 1.5280, delta -0.0014), 32K mean NLL 0.7009 (reference 0.6973, delta +0.0036), 0 non-finite tokens. Vision probe passed.

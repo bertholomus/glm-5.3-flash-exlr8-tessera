@@ -93,18 +93,32 @@
    "hardware": "2x RTX PRO 6000",
    "score": 2951.6,
    "grade": "B+",
-   "how": "Our runs, 2026-12-23, tesserax 0.8.20, with thinking on and up to 8,192 tokens per answer."
+   "how": "Our runs, 2026-12-23 to 2026-12-27, with thinking on (low reasoning effort)."
   },
   {
    "title": "EXLR8 bit201",
    "hardware": "1x RTX PRO 6000",
    "score": 2701.8,
    "grade": "B",
-   "how": "Our runs, 2026-12-23, tesserax 0.8.20, with thinking on and up to 8,192 tokens per answer."
+   "how": "Our runs, 2026-12-23 to 2026-12-27, with thinking on (low reasoning effort)."
+  },
+  {
+   "title": "EXLR8 k5",
+   "hardware": "Mac Studio, 256 GB",
+   "score": 1657.9,
+   "grade": "B+",
+   "how": "Our runs, 2026-12-23 to 2026-12-27, with thinking on (low reasoning effort)."
+  },
+  {
+   "title": "EXLR8 bit201",
+   "hardware": "1x DGX Spark",
+   "score": 1345.0,
+   "grade": "B",
+   "how": "Our runs, 2026-12-23 to 2026-12-27, with thinking on (low reasoning effort)."
   }
  ],
  "weights_text": [
-  "**Which one to pick.** bit201 is the size that fits one Spark or one RTX PRO 6000. With two of either, use bit349: it stays much closer to the original, most of all in code and agent work. bit429 is the closest to the original. On two Sparks it is a little slower and leaves room for fewer sessions.",
-  "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit201 means 2.01 bits per expert weight on average, and bit349 means 3.49."
+  "**Which one to pick.** bit201 fits one Spark or one RTX PRO 6000. With two of either, use bit349: it stays much closer to the original in code and agent work. bit429 is closer still on two Sparks, and k5 uses BF16 dense layers on a 256 GB Mac Studio.",
+  "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit201 means 2.01 bits per expert weight on average, bit349 means 3.49, and k5 stores experts at 5 bits with BF16 dense layers."
  ]
 }
