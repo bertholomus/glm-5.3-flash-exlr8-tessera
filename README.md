@@ -16,7 +16,7 @@ Tested settings for running GLM-5.3-Flash with [Tessera](https://github.com/kind
 | Hardware | Recipe | 1<br>session | Many sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
 | 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [bit201](#1x-dgx-spark-128-gb-glm-53-flash-bit201) | **63.7** | **107.2**&nbsp;(8&nbsp;sessions) | **1,861** | 1M | 2,097,152&nbsp;fp8 |
-| 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [bit349](#2x-dgx-spark-256-gb-glm-53-flash-bit349) | **84.7** | **134.7**&nbsp;(8&nbsp;sessions) | **2,799** | 1M | 2,883,584&nbsp;fp8 |
+| 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [bit349](#2x-dgx-spark-256-gb-glm-53-flash-bit349) | **85.5** | **134.6**&nbsp;(8&nbsp;sessions) | **2,698** | 1M | 3,932,160&nbsp;fp8 |
 | 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [bit429](#2x-dgx-spark-256-gb-glm-53-flash-bit429) | **77.8** | **105.4**&nbsp;(6&nbsp;sessions) | **2,644** | 786,432 | 786,432&nbsp;fp8 |
 | Mac&nbsp;Studio, 256&nbsp;GB | [k5](#mac-studio-256-gb-glm-53-flash-k5) | **91.4** | **140.8**&nbsp;(8&nbsp;sessions) | **1,485** | 1M | 4,194,304&nbsp;fp8 |
 | 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [bit201](#1x-rtx-pro-6000-96-gb-glm-53-flash-bit201) | **263.2** | **403.4**&nbsp;(8&nbsp;sessions) | **4,642** | 1,179,648 | 1,179,648&nbsp;int4 |
@@ -50,11 +50,11 @@ Needs tesserax 0.8.26 or newer. Tested: 2026-12-27 with tesserax main 2bd7888fd.
 
 ### 2x DGX Spark, 256 GB: GLM-5.3-Flash bit349
 
-[![GLM-5.3-Flash bit349 on 2x DGX Spark, 256 GB: 84.7 tok/s for one session, 134.7 tok/s in total for 8 sessions, 2,799 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-2x.svg)](dgx-spark-2x/)
+[![GLM-5.3-Flash bit349 on 2x DGX Spark, 256 GB: 85.5 tok/s for one session, 134.6 tok/s in total for 8 sessions, 2,698 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-2x.svg)](dgx-spark-2x/)
 
-Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#a76c7b665dcd6f02b616ca141d999a3837003201`.
+Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#467e88eddf2077d58ee471a8a5faf659182dafbd`.
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 48 minutes: 449 requests finished with no errors, and at least 6.4 GiB of memory stayed free on each Spark.
+Needs tesserax 0.8.26 or newer. Tested: 2026-12-27 with tesserax main 2bd7888fd. 5-minute soak passed (60/60, 0 errors, 0 loops), RealMark 1,665.1 B-, at least 5.73 GiB free on each Spark and zero swap growth.
 
 **[Recipe and full results](dgx-spark-2x/)**
 
