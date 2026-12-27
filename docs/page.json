@@ -140,6 +140,13 @@
    "how": "Our runs, 2026-12-27, with thinking on (low reasoning effort)."
   },
   {
+   "title": "EXLR8 bit349",
+   "hardware": "2x DGX Spark",
+   "score": 1665.1,
+   "grade": "B-",
+   "how": "Our runs, 2026-12-27, with thinking on (low reasoning effort)."
+  },
+  {
    "title": "EXLR8 k5",
    "hardware": "Mac Studio, 256 GB",
    "score": 1657.9,

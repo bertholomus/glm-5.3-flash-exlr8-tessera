@@ -1,49 +1,62 @@
 # GLM-5.3-Flash on two DGX Sparks
 
-Runs GLM-5.3-Flash bit349 split across two DGX Sparks with 2,883,584 tokens of FP8 KV shared by up to 16 sessions, up to 1M tokens of context per session, and the KFly v0.2 drafter. It reads pictures too.
+Runs GLM-5.3-Flash EXLR8 v0.4 bit349 across two DGX Sparks with 3,932,160 tokens of FP8 KV and the KFly v0.2.2 drafter. Up to 16 sessions share the pool, with up to 1M tokens of context each. It reads pictures too.
 
 ## Run it
 
-You need two DGX Sparks (128 GB each) joined by their fast network ports (ConnectX), about 285 GB of free disk on each, and tesserax 0.8.20 or newer on both.
+You need two DGX Sparks (128 GB each) joined by their fast network ports (ConnectX) and about 200 GB of free disk on each. Use tesserax built from commit `2bd7888fd8c79e3ddd9d468337ece1d11e3d5373` (or tesserax 0.8.26 once released).
+
+Build the exact tested binary on each Spark from public [kindlingai/tessera](https://github.com/kindlingai/tessera/commit/2bd7888fd8c79e3ddd9d468337ece1d11e3d5373):
+
+```bash
+git clone https://github.com/kindlingai/tessera.git
+cd tessera
+git checkout 2bd7888fd8c79e3ddd9d468337ece1d11e3d5373
+cargo build --release -p tesserax --features cuda
+```
 
 Each Spark runs its own tesserax process. Replace `<spark1-ip>` and `<spark2-ip>` with the addresses of the fast network ports. From a clone of this repo on both, start:
 
 ```bash
 # On the second Spark
-tesserax --recipe ./dgx-spark-2x serve \
+./target/release/tesserax --recipe ./dgx-spark-2x serve \
   --rank 1 --peers <spark1-ip>:9000,<spark2-ip>:9000 \
   --verbs rocep1s0f0:5,roceP2p1s0f0:5
 
 # On the first Spark, which answers requests on port 8000
-tesserax --recipe ./dgx-spark-2x serve \
+./target/release/tesserax --recipe ./dgx-spark-2x serve \
   --rank 0 --peers <spark1-ip>:9000,<spark2-ip>:9000 \
-  --verbs rocep1s0f0:5,roceP2p1s0f0:5 --port 8000
+  --verbs rocep1s0f0:5,roceP2p1s0f0:5 --host 127.0.0.1 --port 8000
 ```
 
 `--verbs` names the network devices to use, each with its GID index. These are the values from our test. Yours may differ: `ibv_devices` lists the names and `show_gids` lists the indexes.
 
-To run it without a clone, replace `./dgx-spark-2x` with the `git+https://...` address in the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#readme). The first start downloads 280 GB on each Spark; 142 GB of that is loaded in total. After the download, a new tesserax version also compiles its GPU kernels, which took about 39 minutes in our test. Later starts reuse them. Add `--host 0.0.0.0` to the command on the first Spark to reach the server from other machines.
+To run it without a clone, replace `./dgx-spark-2x` with the `git+https://...` address in the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#readme). Add `--host 0.0.0.0` on the first Spark to reach the server from other machines.
 
-The drafter (KFly v0.2) is licensed for non-commercial use only (CC BY-NC-ND 4.0). See the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#license).
+Pinned weights:
+- Target model: `kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@b8475710725350d987eb7818d9490fab96114490` (MIT, manifest `bit349`, includes `dense/vision-bf16.safetensors`).
+- Drafter: `kindlingai/glm-5.3-flash-kfly@69b8caef4d9a03ed19dc07eecbfe9e8d50fcaad7` (KFly v0.2.2, non-commercial use only under CC BY-NC-ND 4.0). See the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#license).
 
 ## Measured speed
 
-Measured on tesserax 0.8.19, 2026-12-22, with a larger 4,661,760-token FP8 KV pool (not re-measured on 0.8.20). One-session numbers are the average of 6 runs.
+tesserax `2bd7888fd`, 2026-12-27, low reasoning effort, `act_dtype = "int8"`, `head_dtype = "mxfp8"`, 3,932,160 FP8 KV tokens, 16 slots.
 
 | Test | Result |
 |---|---|
-| One session, code | 84.7 tok/s |
-| One session, prose | 44.6 tok/s |
-| One session, structured output | 128.2 tok/s |
-| 8 sessions, total | 134.7 tok/s |
-| Reading an 8K / 32K / 128K prompt | 2,677 / 2,799 / 2,605 tok/s |
+| One session, code | 85.5 tok/s |
+| One session, prose | 42.3 tok/s |
+| One session, structured output | 129.9 tok/s |
+| 2 / 4 / 8 sessions, total | 85.4 / 103.6 / 134.6 tok/s |
+| Reading an 8K / 32K / 128K prompt | 2,683 / 2,698 / 2,806 tok/s |
 
-## Load test
+The run passed count to 200 (3 of 3), found the hidden fact in a 128K prompt (131,501 tokens), passed the prompt cache check (437 of 438 cached), and returned 0 suspect characters.
 
-16 sessions ran at once for 40 minutes on tesserax 0.8.20, plus 8 minutes to finish the last requests. They sent pictures and short, 8K, 32K and 128K prompts (up to 167K tokens).
+## Verification and memory
 
-- 449 requests finished with no errors, with 14.0 million prompt tokens (more than half reused from the prefix cache).
-- The lowest free memory was 6.4 GiB on the first Spark and 10.3 GiB on the second, both during the picture tests after the load test, with no swap growth. Free memory held steady for most of the run, then fell by about 0.6 GiB on the first Spark and 0.7 GiB on the second in the last 8 minutes.
-- The longest wait for an answer was about 47 minutes. Four of the longest prompts waited more than 30 minutes while all 16 sessions were busy.
-- All 36 picture tests passed: 6 before the load test and 6 after (up to 4032x3024), plus 24 during it (up to 1920x1080).
-- The model found the right item in a long list 149 times out of 153.
+Tested on 2026-12-27 with tesserax `2bd7888fd` across benchmarks, RealMark, and a 5-minute mixed soak (`C=4`).
+
+- `tesserax size --boot` measured 99.5 GiB total need per Spark (23.7 GiB for the 3,932,160-token FP8 KV pool) and 104.2 GiB peak host memory used.
+- Across all tests (1,643 samples on Spark 1 and 1,644 on Spark 2), at least 5.73 GiB stayed available on Spark 1 and 6.03 GiB on Spark 2. Swap did not grow on either Spark.
+- 5-minute soak (`C=4`): 60 of 60 requests finished (21,864 output tokens) with 0 errors, 0 repetition loops, and 0 garbled replies.
+- [RealMark](https://github.com/kindlingai/realmark) (`C=1, 2, 4`): scored 1,665.1 (grade B-) with 16/16 done on every lane and 0 errors.
+- `tesserax check-kernels` (`sm_121a`): 0 spills.
