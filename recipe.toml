@@ -1,15 +1,15 @@
 # title: GLM-5.3-Flash bit201
 # hardware: 1x RTX PRO 6000, 96 GB
-# min_tesserax: 0.8.20
-# tested: 2026-12-23 on one Max-Q card with tesserax 0.8.20. 4 sessions ran for 90.2 minutes: 1,614 requests finished with no errors, and at least 2.59 GiB (2,653 MiB) of GPU memory stayed free.
-# weights: kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@1d9fa283 (MIT)
-# drafter: kindlingai/glm-5.3-flash-kfly@4feb4069 (CC BY-NC-ND 4.0)
+# min_tesserax: 0.8.26
+# tested: 2026-12-27 on one Max-Q card with tesserax main 035bb655b. 5-minute 4-lane soak passed (589/589, 0 errors), RealMark 2,736.4 B, BusinessMark Light 87.68%, and at least 2.39 GiB (2,449 MiB) of GPU memory stayed free.
+# weights: kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@b8475710 (MIT)
+# drafter: kindlingai/glm-5.3-flash-kfly@11975236 (CC BY-NC-ND 4.0)
 name = "glm-5.3-flash-rtx-pro-6000-1x-bit201"
-about = "GLM-5.3-Flash EXLR8 bit201 + KFly v0.2 on 1x RTX PRO 6000 (96 GB) with 524,288 pooled INT4 KV (4 slots, 512K context)"
+about = "GLM-5.3-Flash EXLR8 v0.4 bit201 + KFly v0.2.1 on 1x RTX PRO 6000 (96 GB) with 1,179,648 pooled INT4 KV (8 slots, 1M context, act_dtype=int8)"
 
 [weights]
-hf = "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@1d9fa2832184da76a0262f100caf67140db03bca"
-extra = { draft = "kindlingai/glm-5.3-flash-kfly@4feb4069f118b264b734add35fe7f661c4edcc94" }
+hf = "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@b8475710725350d987eb7818d9490fab96114490"
+extra = { draft = "kindlingai/glm-5.3-flash-kfly@11975236ab52a2caa9211137ef6aa29946f278c0" }
 
 [lower]
 compute = "bf16"
@@ -28,9 +28,10 @@ shape = [
   ["fast_mla_attend:kv_l1,rows=128..65536", 1],
   ["fast_mla_attend:fp8_q,rows=256..65536", 1],
   ["fast_mla_attend:fp8_db_max_rows,rows=256..65536", 1048576],
+  ["fast_mla_attend_64:fp8_q,rows=256..65536", 1],
   ["spec:dflash_overlap", 0],
   ["spec:gumbel_coupled", 1],
-  ["spec:draft_temp_cap", 500],
+  ["spec:draft_temp_cap", 400],
   ["spec:suffix_max", 128],
   ["spec:suffix_min", 4],
   ["spec:suffix_bypass", 6],
@@ -49,15 +50,16 @@ guided = true
 default_reasoning_effort = "low"
 sampling_defaults = "model"
 manifest = "bit201"
+act_dtype = "int8"
 head_dtype = "fp8_g128"
 dtype = ":operand=bf16"
-slots = 4
-kv_cache_tokens = 524288
-max_model_len = 524288
+slots = 8
+kv_cache_tokens = 1179648
+max_model_len = 1179648
 kv_dtype = "int4"
 
 [config."generation_config.json"]
 top_p = 0.95
 temperature = 0.8
-top_k = 40
-min_p = 0.05
+top_k = 20
+min_p = 0.1
