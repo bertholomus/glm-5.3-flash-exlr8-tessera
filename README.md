@@ -1,21 +1,28 @@
 # GLM-5.3-Flash on two DGX Sparks
 
-Runs GLM-5.3-Flash EXLR8 v0.4 bit349 across two DGX Sparks with 3,932,160 tokens of FP8 KV and the KFly v0.2.2 drafter. Up to 16 sessions share the pool, with up to 1M tokens of context each. It reads pictures too.
+Runs GLM-5.3-Flash EXLR8 v0.4 bit349 across two DGX Sparks with 3,932,160 tokens of FP8 KV (`head_dtype = "bf16"`, `act_dtype = "int8"`, `batch:rows = 4096`) and the KFly v0.2.2 drafter. Up to 16 sessions share the pool, with up to 1M tokens of context each. It reads pictures too.
 
 ## Run it
 
-You need two DGX Sparks (128 GB each) joined by their fast network ports (ConnectX) and about 200 GB of free disk on each. Use tesserax built from commit `2bd7888fd8c79e3ddd9d468337ece1d11e3d5373` (or tesserax 0.8.26 once released).
+You need two DGX Sparks (128 GB each) joined by their fast network ports (ConnectX) and about 200 GB of free disk on each. Use tesserax built from commit `0b06762992a81965ee6c19e91dd4e5aebeee1986` (or tesserax 0.8.26 once released).
 
-Build the exact tested binary on each Spark from public [kindlingai/tessera](https://github.com/kindlingai/tessera/commit/2bd7888fd8c79e3ddd9d468337ece1d11e3d5373):
+Build the exact tested binary on each Spark from public [kindlingai/tessera](https://github.com/kindlingai/tessera/commit/0b06762992a81965ee6c19e91dd4e5aebeee1986):
 
 ```bash
 git clone https://github.com/kindlingai/tessera.git
 cd tessera
-git checkout 2bd7888fd8c79e3ddd9d468337ece1d11e3d5373
-cargo build --release -p tesserax --features cuda
+git checkout 0b06762992a81965ee6c19e91dd4e5aebeee1986
+cargo build --release -p tessera-cli --features cuda --bin tesserax
 ```
 
-Each Spark runs its own tesserax process. Replace `<spark1-ip>` and `<spark2-ip>` with the addresses of the fast network ports. From a clone of this repo on both, start:
+Each Spark runs its own tesserax process. Pre-fetch the weights and drafter on both Sparks before starting `serve` so rank 0 does not time out waiting for rank 1 to join:
+
+```bash
+# On both Sparks (from a clone of this repo)
+./target/release/tesserax --recipe ./dgx-spark-2x fetch
+```
+
+Replace `<spark1-ip>` and `<spark2-ip>` with the addresses of the fast network ports, then start both ranks:
 
 ```bash
 # On the second Spark
@@ -29,7 +36,7 @@ Each Spark runs its own tesserax process. Replace `<spark1-ip>` and `<spark2-ip>
   --verbs rocep1s0f0:5,roceP2p1s0f0:5 --host 127.0.0.1 --port 8000
 ```
 
-`--verbs` names the network devices to use, each with its GID index. These are the values from our test. Yours may differ: `ibv_devices` lists the names and `show_gids` lists the indexes.
+`--verbs` names the network devices to use, each with its GID index. Yours may differ depending on cabling (`ibv_devices` lists the names and `show_gids` lists the indexes).
 
 To run it without a clone, replace `./dgx-spark-2x` with the `git+https://...` address in the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#readme). Add `--host 0.0.0.0` on the first Spark to reach the server from other machines.
 
@@ -37,9 +44,9 @@ Pinned weights:
 - Target model: `kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@b8475710725350d987eb7818d9490fab96114490` (MIT, manifest `bit349`, includes `dense/vision-bf16.safetensors`).
 - Drafter: `kindlingai/glm-5.3-flash-kfly@69b8caef4d9a03ed19dc07eecbfe9e8d50fcaad7` (KFly v0.2.2, non-commercial use only under CC BY-NC-ND 4.0). See the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#license).
 
-## Measured speed
+## Prior baseline measurements (`2bd7888fd`, `head_dtype = "mxfp8"`)
 
-tesserax `2bd7888fd`, 2026-12-27, low reasoning effort, `act_dtype = "int8"`, `head_dtype = "mxfp8"`, 3,932,160 FP8 KV tokens, 16 slots.
+Earlier verification on 2026-12-27 with tesserax `2bd7888fd`, low reasoning effort, `act_dtype = "int8"`, `head_dtype = "mxfp8"`, 3,932,160 FP8 KV tokens, 16 slots:
 
 | Test | Result |
 |---|---|
@@ -48,12 +55,6 @@ tesserax `2bd7888fd`, 2026-12-27, low reasoning effort, `act_dtype = "int8"`, `h
 | One session, structured output | 129.9 tok/s |
 | 2 / 4 / 8 sessions, total | 85.4 / 103.6 / 134.6 tok/s |
 | Reading an 8K / 32K / 128K prompt | 2,683 / 2,698 / 2,806 tok/s |
-
-The run passed count to 200 (3 of 3), found the hidden fact in a 128K prompt (131,501 tokens), passed the prompt cache check (437 of 438 cached), and returned 0 suspect characters.
-
-## Verification and memory
-
-Tested on 2026-12-27 with tesserax `2bd7888fd` across benchmarks, RealMark, and a 5-minute mixed soak (`C=4`).
 
 - `tesserax size --boot` measured 99.5 GiB total need per Spark (23.7 GiB for the 3,932,160-token FP8 KV pool) and 104.2 GiB peak host memory used.
 - Across all tests (1,643 samples on Spark 1 and 1,644 on Spark 2), at least 5.73 GiB stayed available on Spark 1 and 6.03 GiB on Spark 2. Swap did not grow on either Spark.
