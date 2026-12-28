@@ -2,11 +2,11 @@
 # hardware: 2x DGX Spark, 256 GB
 # min_tesserax: 0.8.26
 # nodes: 2
-# tested: 2026-12-27 with tesserax main 2bd7888fd. 5-minute soak passed (60/60, 0 errors, 0 loops), RealMark 1,665.1 B-, at least 5.73 GiB free on each Spark and zero swap growth.
+# tested: 2026-12-27 with tesserax main 0b0676299 (head_dtype=bf16)
 # weights: kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@b8475710 (MIT)
 # drafter: kindlingai/glm-5.3-flash-kfly@69b8caef (CC BY-NC-ND 4.0)
 name = "glm-5.3-flash-dgx-spark-2x-bit349"
-about = "GLM-5.3-Flash EXLR8 v0.4 bit349 + KFly v0.2.2 on 2x DGX Spark GB10 TP=2 ARX RoCEv2 (256 GB) with 3,932,160 pooled FP8 KV (16 slots, 1M context, act_dtype=int8, head_dtype=mxfp8)"
+about = "GLM-5.3-Flash EXLR8 v0.4 bit349 + KFly v0.2.2 on 2x DGX Spark GB10 TP=2 ARX RoCEv2 (256 GB) with 3,932,160 pooled FP8 KV (16 slots, 1M context, act_dtype=int8, head_dtype=bf16)"
 
 [weights]
 hf = "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@b8475710725350d987eb7818d9490fab96114490"
@@ -28,6 +28,7 @@ shape = [
   ["fast_group_index:tile_groups,rows=256..65536", 256],
   ["batch:rows", 4096],
   ["batch:prefill_rows", 4096],
+  ["kv:initial_rows", 3932160],
   ["spec:dflash_overlap", 0],
   ["spec:gumbel_coupled", 1],
   ["spec:draft_temp_cap", 400],
@@ -51,7 +52,7 @@ default_reasoning_effort = "low"
 sampling_defaults = "model"
 manifest = "bit349"
 act_dtype = "int8"
-head_dtype = "mxfp8"
+head_dtype = "bf16"
 dtype = ":operand=bf16"
 moe = "tp"
 sums = "arx"

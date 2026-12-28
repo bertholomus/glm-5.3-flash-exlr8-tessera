@@ -52,9 +52,9 @@ Needs tesserax 0.8.26 or newer. Tested: 2026-12-27 with tesserax main 2bd7888fd.
 
 [![GLM-5.3-Flash bit349 on 2x DGX Spark, 256 GB: 85.5 tok/s for one session, 134.6 tok/s in total for 8 sessions, 2,698 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-2x.svg)](dgx-spark-2x/)
 
-Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#467e88eddf2077d58ee471a8a5faf659182dafbd`.
+Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#dfb9710c2dc3daa387838b4bb32dd51e50e68493`.
 
-Needs tesserax 0.8.26 or newer. Tested: 2026-12-27 with tesserax main 2bd7888fd. 5-minute soak passed (60/60, 0 errors, 0 loops), RealMark 1,665.1 B-, at least 5.73 GiB free on each Spark and zero swap growth.
+Needs tesserax 0.8.26 or newer. Tested: 2026-12-27 with tesserax main `0b0676299` (2,200 MHz clock cap): SparkModelBench Protocol 5 95.2 SparkIndex, 6/6 native capabilities, 24/24 needles, 1.04853 overall NLL, at least 4.48 GiB RAM available per Spark. Prior `2bd7888fd` soak (60/60, 0 errors, 0 loops) and RealMark 1,665.1 B- also passed.
 
 **[Recipe and full results](dgx-spark-2x/)**
 
