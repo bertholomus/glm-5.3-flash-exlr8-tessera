@@ -44,21 +44,20 @@ Pinned weights:
 - Target model: `kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@b8475710725350d987eb7818d9490fab96114490` (MIT, manifest `bit349`, includes `dense/vision-bf16.safetensors`).
 - Drafter: `kindlingai/glm-5.3-flash-kfly@69b8caef4d9a03ed19dc07eecbfe9e8d50fcaad7` (KFly v0.2.2, non-commercial use only under CC BY-NC-ND 4.0). See the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#license).
 
-## Measured speed (`0b0676299`, SparkModelBench Protocol 5, 2,200 MHz clock cap)
+## Measured speed
 
-Tested on 2026-12-27 with tesserax `0b0676299`, low reasoning effort, `act_dtype = "int8"`, `head_dtype = "bf16"`, `kv:initial_rows = 3932160`, 3,932,160 FP8 KV tokens, 16 slots, 2,200 MHz GPU clock cap (SparkModelBench Protocol 5, **95.2** SparkIndex):
+tesserax main `0b0676299`, 2026-12-27, SparkModelBench Protocol 5 (95.2 SparkIndex, 2,200 MHz GPU clock cap), low reasoning effort, `act_dtype = "int8"`, `head_dtype = "bf16"`, 3,932,160 FP8 KV tokens, 16 slots.
 
 | Test | Result |
 |---|---|
-| Decode (code / prose / structured, median) | 68.37 / 37.70 / 135.59 tok/s (15/15 gates) |
-| Concurrency (C1 / C2 / C4 / C8 aggregate) | 56.52 / 71.90 / 108.65 / 151.33 tok/s |
-| Cold prefill (8K / 32K / 64K / 128K / 256K) | 2,935 / 3,123 / 3,145 / 3,115 / 3,038 tok/s (0.12–0.16 s warm replay) |
-| Staggered C4 median wall | 42.55 s (max visible gap 1.78 s) |
-| Long-context 2-hop needles (16K–128K) | 24/24 (100%) |
-| Prompt NLL (short / 32K / overall) | 1.50872 / 0.69178 / 1.04853 (0 non-finite) |
-| RigMark Quality / Native capabilities | 11/12 tasks · 6/6 probes (text, chat, tools, reasoning, 1M context, vision) |
+| One session, code | 68.37 tok/s |
+| One session, prose | 37.70 tok/s |
+| One session, structured output | 135.59 tok/s |
+| 2 / 4 / 8 sessions, total | 71.90 / 108.65 / 151.33 tok/s |
+| Reading an 8K / 32K / 64K / 128K / 256K prompt | 2,935 / 3,123 / 3,145 / 3,115 / 3,038 tok/s |
 
-- Memory across the full Protocol 5 + capability run (1,237 samples per node): minimum available RAM **4.91 GiB** (`5,027.8 MiB`) on rank 0 (`192 KiB` swap growth) and **4.48 GiB** (`4,590.6 MiB`) on rank 1 (`0 KiB` swap growth).
+- SparkModelBench Protocol 5 (15/15 decode gates, 0.12–0.16 s warm prefill replay): staggered C4 median wall 42.55 s (max visible gap 1.78 s), 24/24 2-hop needles (16K–128K), prompt NLL 1.50872 short / 0.69178 32K / 1.04853 overall (0 non-finite), 11/12 RigMark Quality tasks, and 6/6 native capability probes (text, chat, tools, reasoning, 1M context, vision).
+- Across the full Protocol 5 and capability run (1,237 samples per node), at least 4.91 GiB stayed available on Spark 1 and 4.48 GiB on Spark 2 (192 KiB / 0 KiB swap growth).
 
 ## Prior baseline measurements (`2bd7888fd`, `head_dtype = "mxfp8"`)
 
