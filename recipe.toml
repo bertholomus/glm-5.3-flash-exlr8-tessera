@@ -2,7 +2,7 @@
 # hardware: 2x DGX Spark, 256 GB
 # min_tesserax: 0.8.26
 # nodes: 2
-# tested: 2026-12-27 with tesserax main 0b0676299 (head_dtype=bf16)
+# tested: 2026-12-27 with tesserax main 0b0676299. SparkModelBench Protocol 5 scored 95.2 (#1 TP=2) with 11 of 12 quality tasks, 24 of 24 needles, 6 of 6 capabilities, and at least 4.91 GiB free on Spark 1 and 4.48 GiB on Spark 2.
 # weights: kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@b8475710 (MIT)
 # drafter: kindlingai/glm-5.3-flash-kfly@69b8caef (CC BY-NC-ND 4.0)
 name = "glm-5.3-flash-dgx-spark-2x-bit349"
