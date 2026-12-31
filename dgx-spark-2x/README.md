@@ -36,9 +36,11 @@ Replace `<spark1-ip>` and `<spark2-ip>` with the addresses of the fast network p
   --verbs rocep1s0f0:5,roceP2p1s0f0:5 --host 127.0.0.1 --port 8000
 ```
 
+Multi-rank `serve` pauses at `sync peers` right after reading weight headers until both Sparks join.
+
 `--verbs` names the network devices to use, each with its GID index. Yours may differ depending on cabling (`ibv_devices` lists the names and `show_gids` lists the indexes).
 
-To run it without a clone, replace `./dgx-spark-2x` with `git+https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#dfb9710c2dc3daa387838b4bb32dd51e50e68493`. Add `--host 0.0.0.0` on the first Spark to reach the server from other machines.
+To run it without a clone, replace `./dgx-spark-2x` with the `git+https://...` address in the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#readme). Add `--host 0.0.0.0` on the first Spark to reach the server from other machines.
 
 Pinned weights:
 - Target model: `kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@b8475710725350d987eb7818d9490fab96114490` (MIT, manifest `bit349`, includes `dense/vision-bf16.safetensors`).
@@ -56,7 +58,8 @@ tesserax main `0b0676299`, 2026-12-27, SparkModelBench Protocol 5 (95.2 SparkInd
 | 2 / 4 / 8 sessions, total | 71.90 / 108.65 / 151.33 tok/s |
 | Reading an 8K / 32K / 64K / 128K / 256K prompt | 2,935 / 3,123 / 3,145 / 3,115 / 3,038 tok/s |
 
-- SparkModelBench Protocol 5 (15/15 decode gates, 0.12–0.16 s warm prefill replay): staggered C4 median wall 42.55 s (max visible gap 1.78 s), 24/24 2-hop needles (16K–128K), prompt NLL 1.50872 short / 0.69178 32K / 1.04853 overall (0 non-finite), 11/12 RigMark Quality tasks, and 6/6 native capability probes (text, chat, tools, reasoning, 1M context, vision).
+- SparkModelBench Protocol 5 passed 15/15 decode gates (0.12–0.16 s warm prefill replay) with staggered C4 median wall 42.55 s (max visible gap 1.78 s).
+- 2-hop needles passed 24/24 (16K–128K), and prompt NLL was 1.50872 short / 0.69178 32K / 1.04853 overall (0 non-finite). RigMark Quality passed 11/12, and native capability probes passed 6/6 (text, chat, tools, reasoning, 1M context, vision).
 - Across the full Protocol 5 and capability run (1,237 samples per node), at least 4.91 GiB stayed available on Spark 1 and 4.48 GiB on Spark 2 (192 KiB / 0 KiB swap growth).
 
 ## Prior baseline measurements (`2bd7888fd`, `head_dtype = "mxfp8"`)

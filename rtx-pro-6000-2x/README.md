@@ -6,7 +6,13 @@ Runs GLM-5.3-Flash v0.4 k4 with 1,441,792 tokens of FP8 KV shared by up to 16 se
 
 You need two RTX PRO 6000 cards (96 GB each) in one machine, about 285 GB of free disk, the NVIDIA CUDA toolkit, and tesserax 0.8.26 or newer. tesserax compiles its GPU code with the toolkit and does not start without it.
 
-Each card runs its own tesserax process. From a clone of this repo, start both:
+Each card runs its own tesserax process. From a clone of this repo, download the weights once before starting both cards:
+
+```bash
+tesserax --recipe ./rtx-pro-6000-2x fetch
+```
+
+Then start both ranks:
 
 ```bash
 # Terminal 1: second card
@@ -18,7 +24,7 @@ TESSERA_DEVICE=0 tesserax --recipe ./rtx-pro-6000-2x serve \
   --rank 0 --peers 127.0.0.1:29500,127.0.0.1:29501 --port 8000
 ```
 
-`TESSERA_DEVICE` picks the card for each process. Keep it in both commands. To use two other cards, also put the same list before both commands, for example `CUDA_VISIBLE_DEVICES=2,3`.
+`TESSERA_DEVICE` picks the card for each process. Keep it in both commands. Multi-rank `serve` pauses at `sync peers` after reading weight headers until both terminals connect. To use two other cards, also put the same list before both commands, for example `CUDA_VISIBLE_DEVICES=2,3`.
 
 To run it without a clone, replace `./rtx-pro-6000-2x` with the `git+https://...` address in the main [README](https://github.com/bertholomus/glm-5.3-flash-exlr8-tessera#readme). Add `--host 0.0.0.0` to the second command to reach the server from other machines.
 
